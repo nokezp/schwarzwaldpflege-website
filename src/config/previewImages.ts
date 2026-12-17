@@ -9,87 +9,57 @@ function photo(name: string, alt: string, width: number, height: number): Previe
   return { src: `/images/preview/${name}.webp`, alt, width, height };
 }
 
-// AI-generated symbolic photography and original decorative botanical artwork for the demo.
+// User-supplied Stitch reference imagery for the private design preview.
 export const previewImages = {
-  'home-care': photo(
-    'home-care',
-    'Eine Pflegekraft und eine Seniorin im hellen Wohnraum',
-    1672,
-    941,
-  ),
-  'spring-botanical': photo('spring-botanical', '', 900, 1200),
-  'day-care-coffee': photo(
-    'day-care-coffee',
-    'Ältere Gäste unterhalten sich bei Kaffee am Tisch',
-    1536,
-    1024,
-  ),
-  'care-team': photo(
-    'care-team',
-    'Eine Gruppe von Pflegekräften in einem Gemeinschaftsraum',
-    1672,
-    941,
-  ),
+  'home-care': photo('home-care', 'Eine Pflegekraft und eine Seniorin auf einer Veranda', 512, 382),
+  'spring-botanical': photo('spring-botanical', '', 382, 512),
+  'day-care-coffee': photo('day-care-coffee', 'Gemeinsame Kaffeerunde am Holztisch', 512, 382),
+  'care-team': photo('care-team', 'Eine Gruppe von Pflegekräften im Garten', 512, 382),
   'ambulatory-care': photo(
     'ambulatory-care',
-    'Eine Pflegekraft im Gespräch mit einem Senior zu Hause',
-    1536,
-    1024,
+    'Eine Pflegekraft unterstützt einen Senior beim Aufstehen',
+    512,
+    382,
   ),
   'day-care-room': photo(
     'day-care-room',
     'Ein heller Gemeinschaftsraum mit älteren Gästen',
-    1536,
-    940,
+    512,
+    382,
   ),
   'day-care-activities': photo(
     'day-care-activities',
-    'Gemeinsame Gespräche und Begegnungen am Tisch',
-    1350,
-    1012,
+    'Seniorinnen und eine Betreuungskraft beim gemeinsamen Backen',
+    512,
+    382,
   ),
-  'about-care': photo(
-    'about-care',
-    'Eine Pflegekraft begleitet eine Seniorin mit Gehstock im Flur',
-    1536,
-    1024,
-  ),
+  'about-care': photo('about-care', 'Zwei Pflegekräfte im Gespräch mit einer Seniorin', 512, 382),
   'company-history': photo(
     'company-history',
-    'Eine Pflegekraft und eine Seniorin im Gespräch',
-    1672,
-    941,
+    'Eine Pflegekraft und eine Seniorin im Gespräch am Holztisch',
+    512,
+    382,
   ),
-  'black-forest': photo(
-    'black-forest',
-    'Ein frühlingshafter Garten vor bewaldeten Hügeln',
-    1672,
-    941,
-  ),
+  'black-forest': photo('black-forest', 'Weinberge und ein Dorf vor bewaldeten Hügeln', 512, 286),
   'careers-team': photo(
     'careers-team',
-    'Eine Pflegekraft begleitet einen Senior bei einem Spaziergang',
-    1672,
-    941,
+    'Drei Pflegekräfte gehen gemeinsam durch einen Ort',
+    512,
+    382,
   ),
   'careers-colleagues': photo(
     'careers-colleagues',
-    'Pflegekräfte in einem Gemeinschaftsraum',
-    1352,
-    941,
+    'Zwei Pflegekräfte im Gespräch bei einer Tasse Kaffee',
+    512,
+    382,
   ),
   'care-advice': photo(
     'care-advice',
-    'Eine Pflegekraft bespricht Unterlagen mit einem älteren Paar',
-    1536,
-    1024,
+    'Eine Pflegekraft und eine Seniorin im Gespräch am Holztisch',
+    512,
+    382,
   ),
-  'care-team-wide': photo(
-    'care-team-wide',
-    'Eine Gruppe von Pflegekräften in einem Gemeinschaftsraum',
-    1672,
-    941,
-  ),
+  'care-team-wide': photo('care-team-wide', 'Eine Gruppe von Pflegekräften im Garten', 512, 382),
 } as const;
 
 export type PreviewImageKey = keyof typeof previewImages;
