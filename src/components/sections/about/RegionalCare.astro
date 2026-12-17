@@ -1,0 +1,29 @@
+---
+import { company } from '../../../config/company';
+import EditorialSplit from '../shared/EditorialSplit.astro';
+
+const { street, postalCode, city } = company.address;
+const locality = [postalCode, city].filter(Boolean).join(' ');
+const address = [street, locality].filter(Boolean).join(' · ');
+---
+
+<EditorialSplit
+  title="In Offenburg verwurzelt. Für Sie vor Ort."
+  imagePlaceholder="Frühlingslandschaft im Schwarzwald"
+  imageSide="right"
+  tone="green"
+>
+  <p>
+    Von unserem Standort in {city} aus begleiten wir pflegebedürftige Menschen und ihre Angehörigen im
+    Raum Offenburg.
+  </p>
+  <address>{address}</address>
+</EditorialSplit>
+
+<style>
+  address {
+    color: var(--color-primary);
+    font-style: normal;
+    font-weight: var(--weight-bold);
+  }
+</style>

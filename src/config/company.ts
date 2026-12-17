@@ -2,6 +2,8 @@ interface CompanyConfig {
   readonly name: string;
   readonly legalName: string | null;
   readonly foundedYear: number | null;
+  readonly formerName: string;
+  readonly dayCareSince: number;
   readonly tagline: string;
   readonly address: {
     readonly street: string | null;
@@ -20,6 +22,8 @@ export const company: CompanyConfig = {
   name: 'Schwarzwaldpflege Offenburg',
   legalName: 'Pflegedienst Schwarzwaldpflege Offenburg GmbH',
   foundedYear: 1991,
+  formerName: 'Küderle',
+  dayCareSince: 2017,
   tagline: 'Sanfte Pflege für Ihre Liebsten',
   address: {
     street: 'Lehbergstraße 1',

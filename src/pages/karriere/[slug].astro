@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { jobProfiles } from '../../content/jobs';
+import type { JobProfile } from '../../content/jobs';
+import JobDetailLayout from '../../layouts/JobDetailLayout.astro';
+
+export const getStaticPaths = (() => {
+  return jobProfiles.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  job: JobProfile;
+}
+
+const { job } = Astro.props;
+---
+
+<JobDetailLayout {job} />

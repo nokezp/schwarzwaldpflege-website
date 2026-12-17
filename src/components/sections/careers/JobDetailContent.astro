@@ -1,0 +1,90 @@
+---
+import type { JobProfile } from '../../../content/jobs';
+import { employerBenefits } from '../../../content/jobs';
+import EditorialSection from '../shared/EditorialSection.astro';
+import ApplicationActions from './ApplicationActions.astro';
+
+interface Props {
+  job: JobProfile;
+}
+
+const { job } = Astro.props;
+---
+
+<EditorialSection>
+  <div class="job-detail">
+    <div class="job-detail__body">
+      <p class="job-detail__notice">
+        Das Profil basiert auf der bisherigen Website. Aktuelle Verfügbarkeit, konkrete Aufgaben und
+        Vertragsbedingungen klären wir im persönlichen Gespräch.
+      </p>
+      <div>
+        <h2>Deine Aufgaben</h2>
+        <p>{job.description}</p>
+        <p>Die genaue Aufgabenbeschreibung besprechen wir mit dir.</p>
+      </div>
+      <div>
+        <h2>Das bringst du mit</h2>
+        <p>{job.qualification}</p>
+      </div>
+      <div>
+        <h2>Das bieten wir dir</h2>
+        <ul>
+          {employerBenefits.map((benefit) => <li>{benefit.title}</li>)}
+        </ul>
+      </div>
+    </div>
+    <aside class="job-detail__contact">
+      <h2>Sprich direkt mit uns.</h2>
+      <p>Wir freuen uns auf deine Fragen zu diesem Tätigkeitsprofil.</p>
+      <ApplicationActions subject={job.title} />
+    </aside>
+  </div>
+</EditorialSection>
+
+<style>
+  .job-detail,
+  .job-detail__body,
+  .job-detail__body > div,
+  .job-detail__contact {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  .job-detail__body {
+    gap: var(--space-8);
+  }
+
+  .job-detail__notice {
+    padding: var(--space-4);
+    border-left: 3px solid var(--color-primary);
+    background: var(--color-secondary);
+  }
+
+  .job-detail__body ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-left: var(--space-6);
+  }
+
+  .job-detail__contact {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-pale-blossom-pink);
+  }
+
+  @media (min-width: 64em) {
+    .job-detail {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+      gap: 4rem;
+    }
+
+    .job-detail__contact {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { jobPath, jobProfiles } from '../../../content/jobs';
+import Button from '../../ui/Button/Button.astro';
+import TextLink from '../../ui/TextLink.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+import ApplicationActions from './ApplicationActions.astro';
+---
+
+<EditorialSection id="offene-stellen">
+  <div class="job-listings">
+    <h2>Finde deinen Platz bei uns.</h2>
+    <p>
+      Diese Tätigkeitsprofile werden auf unserer bisherigen Website genannt. Frag gerne nach, welche
+      Stellen aktuell verfügbar sind.
+    </p>
+    <ul class="job-listings__list">
+      {
+        jobProfiles.map((job) => (
+          <li>
+            <div class="job-listings__description">
+              <h3>{job.title}</h3>
+              <p>{job.description}</p>
+              {job.workScope && <p>{job.workScope}</p>}
+            </div>
+            <Button href={jobPath(job.slug)} variant="secondary">
+              Profil ansehen
+            </Button>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="job-listings__initiative">
+      <h3>Nicht das Passende dabei?</h3>
+      <p>Schreib uns gerne initiativ. Wir freuen uns darauf, dich kennenzulernen.</p>
+      <ApplicationActions label="Initiativ bewerben" />
+      <TextLink href="#bewerbung">Zum persönlichen Kontakt</TextLink>
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .job-listings,
+  .job-listings__description,
+  .job-listings__initiative {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .job-listings__list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-divider);
+    list-style: none;
+  }
+
+  .job-listings__list li {
+    display: grid;
+    align-items: center;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .job-listings__initiative {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-mist);
+  }
+
+  @media (min-width: 64em) {
+    .job-listings__list li {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      justify-items: start;
+      gap: var(--space-8);
+    }
+  }
+</style>

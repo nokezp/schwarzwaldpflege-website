@@ -1,0 +1,39 @@
+---
+import { contact } from '../../../config/contact';
+import Button from '../../ui/Button/Button.astro';
+
+interface Props {
+  label?: string;
+  subject?: string;
+}
+
+const { label = 'Jetzt bewerben', subject = 'Interesse an einer Mitarbeit' } = Astro.props;
+const email = contact.careersEmail ?? contact.email;
+const emailHref = email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : null;
+---
+
+<div class="application-actions">
+  {emailHref && <Button href={emailHref}>{label}</Button>}
+  {
+    contact.phone && (
+      <Button href={`tel:${contact.phone.international}`} variant="secondary">
+        Jetzt anrufen
+      </Button>
+    )
+  }
+</div>
+
+<style>
+  .application-actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48em) {
+    .application-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+  }
+</style>
