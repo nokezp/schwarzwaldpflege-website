@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.yarn/*
+!.yarn/releases/
+!.yarn/patches/
+.pnp.*
+.env
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+.DS_Store

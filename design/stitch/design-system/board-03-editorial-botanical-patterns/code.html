@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board 03 — Editorial &amp; Botanical Patterns | Schwarzwaldpflege Offenburg</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F9FAF6',
+        'soft-spring-green': '#E1EDD9',
+        'powder-blue': '#DFEDF5',
+        'pale-blossom-pink': '#F3E5EB',
+        'deep-leaf-green': '#386A55',
+        'dark-readable-text': '#253A42',
+        'deep-leaf-hover': '#1C4F3C',
+        'deep-leaf-dark': '#003827',
+        'muted-slate': '#4C626A',
+        'botanical-border': '#C0C9C2',
+        'botanical-hairline': '#DCE5DE',
+        'surface-pure': '#FFFFFF',
+        'surface-mist': '#F0F1ED',
+        'focus-ring': '#1C4F3C',
+        'link-default': '#386A55',
+        'link-hover': '#1C4F3C',
+        'success': '#2E6B4F',
+        'on-success': '#FFFFFF',
+        'success-bg': '#E1EDD9',
+        'warning': '#8A5A10',
+        'on-warning': '#FFFFFF',
+        'warning-bg': '#F8F0DC',
+        'error': '#A62B2B',
+        'on-error': '#FFFFFF',
+        'error-bg': '#FCEAEA',
+        'light-primary': '#386A55',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E1EDD9',
+        'light-on-secondary': '#253A42',
+        'light-tertiary': '#DFEDF5',
+        'light-on-tertiary': '#253A42',
+        'light-surface': '#F9FAF6',
+        'light-on-surface': '#253A42',
+        'light-surface-variant': '#F0F1ED',
+        'light-on-surface-variant': '#4C626A',
+        'light-outline': '#C0C9C2',
+        'dark-primary': '#9DD2B8',
+        'dark-on-primary': '#002115',
+        'dark-secondary': '#3F4A3B',
+        'dark-on-secondary': '#E8F4E0',
+        'dark-tertiary': '#3C494F',
+        'dark-on-tertiary': '#E5F3FB',
+        'dark-surface': '#151D19',
+        'dark-on-surface': '#F0F1ED',
+        'dark-surface-variant': '#2A322E',
+        'dark-on-surface-variant': '#C0C9C2',
+        'dark-outline': '#58605B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '80px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'body': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['17px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-warm-white text-dark-readable-text font-body antialiased p-12">
+
+  <div class="max-w-[1344px] mx-auto flex flex-col gap-14">
+
+    <!-- Board Header -->
+    <header class="pb-8 border-b border-botanical-hairline flex flex-wrap items-end justify-between gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-sm uppercase text-deep-leaf-green" data-design-text-token="label-sm">
+          Schwarzwaldpflege Offenburg · Muster &amp; Bildsprache
+        </span>
+        <h1 class="font-display text-display-lg text-dark-readable-text" data-design-text-token="display-lg">
+          Board 03 — Editoriale &amp; Botanische Muster
+        </h1>
+        <p class="font-body text-body-lg text-muted-slate max-w-prose" data-design-text-token="body-lg">
+          Einheitliche botanische Illustrationssprache, Leistungsdarstellung, Fotografie-Richtlinien und Kontaktkompositionen.
+        </p>
+      </div>
+    </header>
+
+    <!-- 1. Botanical Illustration System (6 Flowers) -->
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm uppercase text-deep-leaf-green" data-design-text-token="label-sm">01 · Botanische Bildsprache</span>
+        <h2 class="font-headline text-headline-md text-dark-readable-text" data-design-text-token="headline-md">Sechs Frühlingsblumen &amp; ihre Pflegesymbolik</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Gänseblümchen -->
+        <div class="bg-surface-pure border border-botanical-hairline rounded-lg p-6 flex items-start gap-5">
+          <div class="w-16 h-16 rounded-md bg-soft-spring-green flex items-center justify-center text-deep-leaf-green shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="10" r="2.2"></circle><path d="M12 4.5V7.5M12 12.5V21M7 7l2 1.8M17 7l-2 1.8M5.5 11.5h3M15.5 11.5h3M8.5 15l1.8-2M15.5 15l-1.8-2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-leaf-green">Beratung</span>
+            <h3 class="font-title text-title-lg text-dark-readable-text">Gänseblümchen</h3>
+            <p class="font-body text-body-md text-muted-slate">Vertrauen &amp; Treue</p>
+          </div>
+        </div>
+
+        <!-- 2. Stiefmütterchen -->
+        <div class="bg-surface-pure border border-botanical-hairline rounded-lg p-6 flex items-start gap-5">
+          <div class="w-16 h-16 rounded-md bg-powder-blue flex items-center justify-center text-deep-leaf-green shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 13v8M12 13c-3 0-5.5-2-5.5-4.5S9 5 12 7c3-2 5.5 0 5.5 2.5S15 13 12 13Z" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M9 11.5c-1.5 1-2.5 2.5-1.5 4M15 11.5c1.5 1 2.5 2.5 1.5 4" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-leaf-green">Ambulante Pflege</span>
+            <h3 class="font-title text-title-lg text-dark-readable-text">Stiefmütterchen</h3>
+            <p class="font-body text-body-md text-muted-slate">Fürsorglichkeit &amp; Kraft</p>
+          </div>
+        </div>
+
+        <!-- 3. Krokus -->
+        <div class="bg-surface-pure border border-botanical-hairline rounded-lg p-6 flex items-start gap-5">
+          <div class="w-16 h-16 rounded-md bg-pale-blossom-pink flex items-center justify-center text-deep-leaf-green shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 14v7M12 14c-3.5-1-5-4.5-3.5-8.5C10 7 11 9 12 11c1-2 2-4 3.5-5.5C17 9.5 15.5 13 12 14Z" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-leaf-green">Tagespflege</span>
+            <h3 class="font-title text-title-lg text-dark-readable-text">Krokus</h3>
+            <p class="font-body text-body-md text-muted-slate">Lebensfreude &amp; Heiterkeit</p>
+          </div>
+        </div>
+
+        <!-- 4. Azalee -->
+        <div class="bg-surface-pure border border-botanical-hairline rounded-lg p-6 flex items-start gap-5">
+          <div class="w-16 h-16 rounded-md bg-soft-spring-green flex items-center justify-center text-deep-leaf-green shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 13v8M12 13c-2.5 0-4.5-1.8-4.5-4s2-4 4.5-4 4.5 1.8 4.5 4-2 4-4.5 4Z" stroke-linecap="round"></path>
+              <path d="M12 9c0-2 1.5-3.5 3.5-3.5M12 9c0-2-1.5-3.5-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-leaf-green">Langzeitbetreuung</span>
+            <h3 class="font-title text-title-lg text-dark-readable-text">Azalee</h3>
+            <p class="font-body text-body-md text-muted-slate">Bescheidenheit &amp; Geduld</p>
+          </div>
+        </div>
+
+        <!-- 5. Kirschblüte -->
+        <div class="bg-surface-pure border border-botanical-hairline rounded-lg p-6 flex items-start gap-5">
+          <div class="w-16 h-16 rounded-md bg-pale-blossom-pink flex items-center justify-center text-deep-leaf-green shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 19c4-4 8-7 14-11M12 12c0-2.5 1.5-4.5 3.5-5M10 14c-2.5 0-4.5-1.5-5-3.5" stroke-linecap="round"></path>
+              <circle cx="15.5" cy="7" r="1.5"></circle><circle cx="19" cy="8" r="1.2"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-leaf-green">Alltagsbegleitung</span>
+            <h3 class="font-title text-title-lg text-dark-readable-text">Kirschblüte</h3>
+            <p class="font-body text-body-md text-muted-slate">Freundlichkeit &amp; Sanftmut</p>
+          </div>
+        </div>
+
+        <!-- 6. Narzisse -->
+        <div class="bg-surface-pure border border-botanical-hairline rounded-lg p-6 flex items-start gap-5">
+          <div class="w-16 h-16 rounded-md bg-powder-blue flex items-center justify-center text-deep-leaf-green shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 13v8M12 5c-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4 3.5-1.8 3.5-4-1.5-4-3.5-4Z" stroke-linecap="round"></path>
+              <path d="M7.5 8.5c-1.5.5-2.5 2-1.5 3.5M16.5 8.5c1.5.5 2.5 2 1.5 3.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-leaf-green">Hauswirtschaft</span>
+            <h3 class="font-title text-title-lg text-dark-readable-text">Narzisse</h3>
+            <p class="font-body text-body-md text-muted-slate">Respekt &amp; Hinwendung</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Photography Guidelines -->
+    <section class="flex flex-col gap-6 pt-6 border-t border-botanical-hairline">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm uppercase text-deep-leaf-green" data-design-text-token="label-sm">02 · Fotografie-Richtlinien</span>
+        <h2 class="font-headline text-headline-md text-dark-readable-text" data-design-text-token="headline-md">Natürliches Tageslicht &amp; Authentische Begegnungen</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="bg-surface-pure border border-botanical-hairline rounded-lg overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBehIkVTrnHDWBhItOIFIPG5vwKXMWibpAPH83iA_XHMexwBOQxNccevXGIU0VriQhJQiAVXqbe8h4Fjsn6wyDAVZbW6-A1b0yLqLfsg-J6LHDNmMC122zFqdJHvpa3fuR1zIx9POmGy2YnotKANyDB6We4yCChEBTTKy9JSqKFDOf8W1pLXH1zTn2xlky22j2n0YtguskgiXPsheO6CS6DDq4fMnD9gpSoiPd_CW7CI2BjYKi4_kzoQw" alt="Authentische Begleitung" class="w-full aspect-[4/3] object-cover">
+          <figcaption class="p-5 flex flex-col gap-1">
+            <span class="font-title text-title-md text-dark-readable-text">Persönliche Zuwendung</span>
+            <span class="font-body text-body-md text-muted-slate">Natürliches Licht, echte Mimik, häusliche Umgebung.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-surface-pure border border-botanical-hairline rounded-lg overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqzEzcQakpq1VPsy96PuT-jbAm2d8yoMNjGl6yG0ZJeGCQY4cjqdbEyc0dJgRRSnYHMdWqx5Up-TfKZxD1J1-UnLq7PXkpFhmqn_GaWIVuFaECPEl25IOn7aWulncD3tHqZYlxbuVKxMD1Nv7nYrapI08t_H_lzaaE-4kJfx12JJKLeiwCWkZjVCEFZ6lauIzjX_IAiobwbdXws7KwuGKeNi9UMp0XZFfa2O4GU0QzfYMBhmm2Hi0tPP5U48hiVA" alt="Tagespflege-Erzählcafé" class="w-full aspect-[4/3] object-cover">
+          <figcaption class="p-5 flex flex-col gap-1">
+            <span class="font-title text-title-md text-dark-readable-text">Lebendige Gemeinschaft</span>
+            <span class="font-body text-body-md text-muted-slate">Respektvolle Darstellung älterer Menschen im Alltag.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-surface-pure border border-botanical-hairline rounded-lg overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBo1-o2uAPMeRyx2kWVJqhP7F5Q9rg9nIK-qhE3sOnI7rgSu3Tb4vj5pS9SxUXgRzWDcRQMemFlnbxU4MMP8m-MIzd4e3Xb-UqvoR8wdrimNZ5sapYEVIVKqYbozB-akRc3DviDOAtZblfL0hfJuAA26Fvlvbzs8Ukrw2vgn85uIUpM9B8yEZ4BVtJp7w0erT8A6V5YWTfuq96melB3afVIHOvBvsO5t_eblMqdY_JOHETHoROIH8vX" alt="Team Schwarzwaldpflege" class="w-full aspect-[4/3] object-cover">
+          <figcaption class="p-5 flex flex-col gap-1">
+            <span class="font-title text-title-md text-dark-readable-text">Vertrautes Team</span>
+            <span class="font-body text-body-md text-muted-slate">Sanfte Farbwelt ohne sterile Krankenhaus-Optik.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Editorial & Contact Compositions -->
+    <section class="flex flex-col gap-6 pt-6 border-t border-botanical-hairline">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm uppercase text-deep-leaf-green" data-design-text-token="label-sm">03 · Kompositionsmuster</span>
+        <h2 class="font-headline text-headline-md text-dark-readable-text" data-design-text-token="headline-md">Inhalts- &amp; Kontaktbereiche im Einklang</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Editorial Split Pattern -->
+        <div class="lg:col-span-7 bg-powder-blue rounded-lg p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+          <div class="sm:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqzEzcQakpq1VPsy96PuT-jbAm2d8yoMNjGl6yG0ZJeGCQY4cjqdbEyc0dJgRRSnYHMdWqx5Up-TfKZxD1J1-UnLq7PXkpFhmqn_GaWIVuFaECPEl25IOn7aWulncD3tHqZYlxbuVKxMD1Nv7nYrapI08t_H_lzaaE-4kJfx12JJKLeiwCWkZjVCEFZ6lauIzjX_IAiobwbdXws7KwuGKeNi9UMp0XZFfa2O4GU0QzfYMBhmm2Hi0tPP5U48hiVA" alt="Erzählcafé" class="w-full aspect-[4/3] object-cover rounded-md border border-botanical-hairline">
+          </div>
+          <div class="sm:col-span-7 flex flex-col items-start gap-3">
+            <span class="font-label text-label-sm uppercase text-deep-leaf-green">Editorial-Split · Powder Blue</span>
+            <h3 class="font-headline text-headline-md text-dark-readable-text">Gemeinsam erleben. Gemeinsam genießen.</h3>
+            <span class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg">
+              Unsere Tagespflege kennenlernen
+            </span>
+          </div>
+        </div>
+
+        <!-- Contact Pattern -->
+        <div class="lg:col-span-5 bg-pale-blossom-pink rounded-lg p-8 flex flex-col items-start justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-deep-leaf-green">Kontakt-Muster · Blossom Pink</span>
+            <h3 class="font-headline text-headline-md text-dark-readable-text">Wir sind für Sie da.</h3>
+            <p class="font-headline text-headline-md text-deep-leaf-green tabular-nums">07 81 – 7 34 64</p>
+          </div>
+          <span class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg">
+            Beratung vereinbaren
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+
+</body></html>
