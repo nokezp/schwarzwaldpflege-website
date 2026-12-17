@@ -6,17 +6,24 @@ import Button from '../../ui/Button/Button.astro';
 interface Props {
   label?: string;
   href?: string;
+  showPhone?: boolean;
+  phoneNumber?: boolean;
 }
 
-const { label = 'Persönliche Beratung vereinbaren', href = routes.contact } = Astro.props;
+const {
+  label = 'Persönliche Beratung vereinbaren',
+  href = routes.contact,
+  showPhone = true,
+  phoneNumber = false,
+} = Astro.props;
 ---
 
 <div class="contact-actions">
-  <Button {href} icon="calendar">{label}</Button>
+  <Button {href}>{label}</Button>
   {
-    contact.phone && (
-      <Button href={`tel:${contact.phone.international}`} variant="outline">
-        Jetzt anrufen
+    showPhone && contact.phone && (
+      <Button href={`tel:${contact.phone.international}`} variant="outline" icon="phone">
+        {phoneNumber ? contact.phone.display : 'Jetzt anrufen'}
       </Button>
     )
   }
