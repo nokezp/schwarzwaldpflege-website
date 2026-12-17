@@ -5,6 +5,7 @@
 
 html {
   color-scheme: light;
+  scroll-padding-top: 6rem;
   background: var(--color-background);
   color: var(--color-text);
 }
