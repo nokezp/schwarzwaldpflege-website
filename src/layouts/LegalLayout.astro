@@ -1,0 +1,63 @@
+---
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import Container from '../components/layout/Container.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout {title}>
+  <div class="legal-heading">
+    <Container>
+      <Breadcrumbs items={[{ label: title }]} />
+      <h1>{title}</h1>
+    </Container>
+  </div>
+  <Container>
+    <article class="legal-copy">
+      <p class="legal-copy__notice">
+        Entwurf für die Designvorschau – vor Veröffentlichung rechtlich zu prüfen.
+      </p>
+      <slot />
+    </article>
+  </Container>
+</BaseLayout>
+
+<style>
+  .legal-heading {
+    padding-block: var(--section-spacing);
+    border-bottom: 1px solid var(--color-divider);
+    background: var(--color-surface-mist);
+  }
+
+  .legal-heading h1 {
+    margin-top: var(--space-5);
+  }
+
+  .legal-copy {
+    display: grid;
+    max-width: 52rem;
+    gap: var(--space-8);
+    padding-block: var(--section-spacing-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-copy__notice {
+    padding: var(--space-4);
+    border-left: 3px solid var(--color-primary);
+    background: var(--color-secondary);
+  }
+
+  .legal-copy :global(section) {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .legal-copy :global(h2) {
+    font-size: var(--text-headline-md);
+  }
+</style>

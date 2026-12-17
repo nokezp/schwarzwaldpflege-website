@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation through services are merged (PRs #1–5). Step 06 introduces the company page, careers page and reusable job-profile routes. Live vacancy availability, visual approval, browser review and approved local photography remain outstanding. The preview remains noindex; contact and legal routes are planned for step 07.
+Foundation through company and careers are merged (PRs #1–6). Step 07 adds the remaining contact, legal and 404 pages, links and static route tests. The legal drafts, hosting decisions, visual review, approved photography and company approval remain outstanding; the preview remains noindex.
 
 ## Definition of done
 

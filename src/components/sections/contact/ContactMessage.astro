@@ -1,0 +1,39 @@
+---
+import { contact } from '../../../config/contact';
+import { routes } from '../../../config/navigation';
+import Button from '../../ui/Button/Button.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import TextLink from '../../ui/TextLink.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+---
+
+<EditorialSection tone="blue" id="kontakt-formular">
+  <div class="contact-message">
+    <Eyebrow>Persönlicher Kontakt</Eyebrow>
+    <h2>Schreiben Sie uns.</h2>
+    <p>
+      Schildern Sie uns kurz Ihr Anliegen per E-Mail. Bitte senden Sie keine sensiblen
+      Gesundheitsdaten oder medizinischen Unterlagen über unverschlüsselte E-Mails.
+    </p>
+    <div class="contact-message__actions">
+      {contact.email && <Button href={`mailto:${contact.email}`}>E-Mail schreiben</Button>}
+      <TextLink href={routes.privacy}>Datenschutzhinweise lesen</TextLink>
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .contact-message {
+    display: grid;
+    max-width: 46rem;
+    gap: var(--space-5);
+    margin-inline: auto;
+  }
+
+  .contact-message__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+</style>

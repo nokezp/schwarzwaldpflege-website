@@ -1,0 +1,72 @@
+---
+import CompanyAddress from '../../components/shared/CompanyAddress.astro';
+import { contact } from '../../config/contact';
+import LegalLayout from '../../layouts/LegalLayout.astro';
+---
+
+<LegalLayout title="Datenschutzerklärung">
+  <section>
+    <h2>1. Verantwortliche Stelle</h2>
+    <CompanyAddress />
+    {
+      contact.email && (
+        <p>
+          E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      )
+    }
+    {
+      contact.phone && (
+        <p>
+          Telefon: <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
+        </p>
+      )
+    }
+  </section>
+  <section>
+    <h2>2. Bereitstellung der Website</h2>
+    <p>
+      Beim Abruf einer Website können technisch erforderliche Verbindungsdaten, insbesondere
+      IP-Adresse und Zeitpunkt des Abrufs, verarbeitet werden.
+    </p>
+    <p>
+      Hostinganbieter, Empfänger, Rechtsgrundlage und Speicherdauer werden nach Festlegung der
+      tatsächlichen Hostingkonfiguration ergänzt.
+    </p>
+  </section>
+  <section>
+    <h2>3. Cookies und externe Inhalte</h2>
+    <p>
+      Die aktuelle Website-Implementierung setzt keine eigenen Cookies, Analyse- oder
+      Marketingdienste ein. Schriftarten werden lokal bereitgestellt. Karten werden nicht
+      eingebettet.
+    </p>
+    <p>
+      Beim Aufruf eines externen Links gelten die Datenschutzinformationen des jeweiligen Anbieters.
+      Die Hostingkonfiguration wird vor Veröffentlichung gesondert geprüft.
+    </p>
+  </section>
+  <section>
+    <h2>4. Kontaktaufnahme</h2>
+    <p>
+      Die Kontaktmöglichkeiten öffnen Ihr Telefon oder E-Mail-Programm. Ein serverseitiges
+      Kontaktformular ist in dieser Version nicht vorhanden.
+    </p>
+    <p>
+      Bitte senden Sie keine sensiblen Gesundheitsdaten über unverschlüsselte E-Mails. Die
+      Rechtsgrundlagen und Aufbewahrungsfristen für eingehende Anfragen werden mit dem
+      Verantwortlichen abgestimmt.
+    </p>
+  </section>
+  <section>
+    <h2>5. Ihre Rechte</h2>
+    <p>
+      Nach Maßgabe der DSGVO können Ihnen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung
+      der Verarbeitung, Datenübertragbarkeit und Widerspruch zustehen. Sie können sich bei einer
+      Datenschutzaufsichtsbehörde beschweren.
+    </p>
+    <p>
+      Die zuständigen Kontaktstellen und weitere erforderliche Hinweise werden vor Freigabe ergänzt.
+    </p>
+  </section>
+</LegalLayout>

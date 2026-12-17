@@ -8,7 +8,7 @@ interface Props {
   href?: string;
 }
 
-const { label = 'Persönliche Beratung vereinbaren', href = `${routes.home}#kontakt` } = Astro.props;
+const { label = 'Persönliche Beratung vereinbaren', href = routes.contact } = Astro.props;
 ---
 
 <div class="contact-actions">

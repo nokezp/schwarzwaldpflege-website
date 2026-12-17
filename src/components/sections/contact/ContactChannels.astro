@@ -1,0 +1,120 @@
+---
+import { company } from '../../../config/company';
+import { contact } from '../../../config/contact';
+import { openingHours } from '../../../config/openingHours';
+import CompanyAddress from '../../shared/CompanyAddress.astro';
+import Button from '../../ui/Button/Button.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+
+const weekdays = {
+  Monday: 'Montag',
+  Tuesday: 'Dienstag',
+  Wednesday: 'Mittwoch',
+  Thursday: 'Donnerstag',
+  Friday: 'Freitag',
+  Saturday: 'Samstag',
+  Sunday: 'Sonntag',
+} as const;
+
+const { street, postalCode, city } = company.address;
+const address = [street, postalCode, city, 'Deutschland'].filter(Boolean).join(', ');
+const directions = `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
+---
+
+<EditorialSection>
+  <div class="contact-channels">
+    {
+      contact.phone && (
+        <div class="contact-channels__panel">
+          <Eyebrow>Telefon</Eyebrow>
+          <h2>{contact.phone.display}</h2>
+          <p>Wir freuen uns über Ihren Anruf während unserer Bürozeiten.</p>
+          <Button href={`tel:${contact.phone.international}`}>Jetzt anrufen</Button>
+        </div>
+      )
+    }
+    {
+      contact.email && (
+        <div class="contact-channels__panel">
+          <Eyebrow>E-Mail</Eyebrow>
+          <h2 class="contact-channels__email">{contact.email}</h2>
+          <p>Schreiben Sie uns gerne eine Nachricht.</p>
+          <Button href={`mailto:${contact.email}`} variant="secondary">
+            E-Mail schreiben
+          </Button>
+        </div>
+      )
+    }
+    <div class="contact-channels__panel">
+      <Eyebrow>Adresse</Eyebrow>
+      <CompanyAddress />
+      <Button href={directions} variant="secondary">Adresse auf der Karte ansehen</Button>
+    </div>
+    <div class="contact-channels__panel">
+      <Eyebrow>Bürozeiten</Eyebrow>
+      <dl>
+        {
+          openingHours.map((period) => (
+            <div>
+              <dt>{weekdays[period.day]}</dt>
+              <dd>
+                {period.opens} – {period.closes} Uhr
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p>Die angegebenen Zeiten gelten für unser Büro.</p>
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .contact-channels,
+  .contact-channels__panel {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact-channels__panel {
+    min-width: 0;
+    align-content: start;
+    justify-items: start;
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+  }
+
+  .contact-channels__email {
+    font-family: var(--font-body);
+    font-size: var(--text-title-lg);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-channels dl {
+    display: grid;
+    width: 100%;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .contact-channels dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .contact-channels dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 48em) {
+    .contact-channels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+  }
+</style>
