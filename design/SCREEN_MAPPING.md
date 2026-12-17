@@ -2,20 +2,20 @@
 
 Source: three Stitch ZIP exports provided 2026-12-17. All mapped HTML files and original DESIGN.md are preserved byte-for-byte. Routes are provisional until legacy URLs are verified. No screenshot PNGs were included.
 
-| Screen | Astro route | Desktop | Mobile |
-| --- | --- | --- | --- |
-| homepage | `/` | [HTML](stitch/desktop/homepage/code.html) | [HTML](stitch/mobile/homepage/code.html) |
-| leistungen | `/leistungen/` | [HTML](stitch/desktop/leistungen/code.html) | [HTML](stitch/mobile/leistungen/code.html) |
+| Screen           | Astro route                     | Desktop                                           | Mobile                                           |
+| ---------------- | ------------------------------- | ------------------------------------------------- | ------------------------------------------------ |
+| homepage         | `/`                             | [HTML](stitch/desktop/homepage/code.html)         | [HTML](stitch/mobile/homepage/code.html)         |
+| leistungen       | `/leistungen/`                  | [HTML](stitch/desktop/leistungen/code.html)       | [HTML](stitch/mobile/leistungen/code.html)       |
 | ambulante-pflege | `/leistungen/ambulante-pflege/` | [HTML](stitch/desktop/ambulante-pflege/code.html) | [HTML](stitch/mobile/ambulante-pflege/code.html) |
-| tagespflege | `/tagespflege/` | [HTML](stitch/desktop/tagespflege/code.html) | [HTML](stitch/mobile/tagespflege/code.html) |
-| ueber-uns | `/ueber-uns/` | [HTML](stitch/desktop/ueber-uns/code.html) | [HTML](stitch/mobile/ueber-uns/code.html) |
-| karriere | `/karriere/` | [HTML](stitch/desktop/karriere/code.html) | [HTML](stitch/mobile/karriere/code.html) |
-| job-details | `/karriere/[slug]/` | [HTML](stitch/desktop/job-details/code.html) | [HTML](stitch/mobile/job-details/code.html) |
-| kontakt | `/kontakt/` | [HTML](stitch/desktop/kontakt/code.html) | [HTML](stitch/mobile/kontakt/code.html) |
-| pflegeberatung | `/leistungen/pflegeberatung/` | [HTML](stitch/desktop/pflegeberatung/code.html) | [HTML](stitch/mobile/pflegeberatung/code.html) |
-| impressum | `/impressum/` | [HTML](stitch/desktop/impressum/code.html) | [HTML](stitch/mobile/impressum/code.html) |
-| datenschutz | `/datenschutz/` | [HTML](stitch/desktop/datenschutz/code.html) | [HTML](stitch/mobile/datenschutz/code.html) |
-| 404 | `/404` | [HTML](stitch/desktop/404/code.html) | [HTML](stitch/mobile/404/code.html) |
+| tagespflege      | `/tagespflege/`                 | [HTML](stitch/desktop/tagespflege/code.html)      | [HTML](stitch/mobile/tagespflege/code.html)      |
+| ueber-uns        | `/ueber-uns/`                   | [HTML](stitch/desktop/ueber-uns/code.html)        | [HTML](stitch/mobile/ueber-uns/code.html)        |
+| karriere         | `/karriere/`                    | [HTML](stitch/desktop/karriere/code.html)         | [HTML](stitch/mobile/karriere/code.html)         |
+| job-details      | `/karriere/[slug]/`             | [HTML](stitch/desktop/job-details/code.html)      | [HTML](stitch/mobile/job-details/code.html)      |
+| kontakt          | `/kontakt/`                     | [HTML](stitch/desktop/kontakt/code.html)          | [HTML](stitch/mobile/kontakt/code.html)          |
+| pflegeberatung   | `/leistungen/pflegeberatung/`   | [HTML](stitch/desktop/pflegeberatung/code.html)   | [HTML](stitch/mobile/pflegeberatung/code.html)   |
+| impressum        | `/impressum/`                   | [HTML](stitch/desktop/impressum/code.html)        | [HTML](stitch/mobile/impressum/code.html)        |
+| datenschutz      | `/datenschutz/`                 | [HTML](stitch/desktop/datenschutz/code.html)      | [HTML](stitch/mobile/datenschutz/code.html)      |
+| 404              | `/404`                          | [HTML](stitch/desktop/404/code.html)              | [HTML](stitch/mobile/404/code.html)              |
 
 ## Additional references
 

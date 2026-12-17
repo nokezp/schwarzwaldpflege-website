@@ -7,7 +7,14 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', '.yarn/**', '.astro/**', 'dist/**', 'coverage/**', 'design/stitch/**'],
+    ignores: [
+      'node_modules/**',
+      '.yarn/**',
+      '.astro/**',
+      'dist/**',
+      'coverage/**',
+      'design/stitch/**',
+    ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,

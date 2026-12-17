@@ -8,22 +8,22 @@ A contact endpoint may later be added as a small serverless function after hosti
 
 ## Boundaries
 
-| Directory | Responsibility |
-| --- | --- |
-| src/pages | File-based routing and composition |
-| src/layouts | Shared page layouts |
-| src/components/ui | Reusable primitives |
-| src/components/layout | Header, footer, navigation |
-| src/components/sections | Page-specific sections, grouped by page |
-| src/components/forms | Reusable forms |
-| src/components/seo | Metadata helpers |
-| src/content | Structured content |
-| src/config | Company and navigation configuration |
-| src/styles | Tokens, reset, typography, global rules |
-| src/assets | Build-processed images and brand assets |
-| public | Static assets and self-hosted fonts |
-| tests | Cross-page browser and accessibility tests |
-| design | Approved design references |
+| Directory               | Responsibility                             |
+| ----------------------- | ------------------------------------------ |
+| src/pages               | File-based routing and composition         |
+| src/layouts             | Shared page layouts                        |
+| src/components/ui       | Reusable primitives                        |
+| src/components/layout   | Header, footer, navigation                 |
+| src/components/sections | Page-specific sections, grouped by page    |
+| src/components/forms    | Reusable forms                             |
+| src/components/seo      | Metadata helpers                           |
+| src/content             | Structured content                         |
+| src/config              | Company and navigation configuration       |
+| src/styles              | Tokens, reset, typography, global rules    |
+| src/assets              | Build-processed images and brand assets    |
+| public                  | Static assets and self-hosted fonts        |
+| tests                   | Cross-page browser and accessibility tests |
+| design                  | Approved design references                 |
 
 Shared components must not depend on pages. Keep data separate from presentation. Prefer direct imports. Add directories and dependencies only when needed.
 
