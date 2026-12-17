@@ -1,0 +1,25 @@
+---
+import { company } from '../../config/company';
+
+const { street, postalCode, city } = company.address;
+const locality = [postalCode, city].filter(Boolean).join(' ');
+---
+
+<address>
+  {company.legalName ?? company.name}
+  {street && (
+    <>
+      <br />
+      {street}
+    </>
+  )}
+  <br />
+  {locality}
+</address>
+
+<style>
+  address {
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+</style>

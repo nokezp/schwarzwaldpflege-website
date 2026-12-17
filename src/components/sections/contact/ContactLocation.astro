@@ -1,0 +1,60 @@
+---
+import { company } from '../../../config/company';
+import CompanyAddress from '../../shared/CompanyAddress.astro';
+import Button from '../../ui/Button/Button.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+
+const { street, postalCode, city } = company.address;
+const address = [street, postalCode, city, 'Deutschland'].filter(Boolean).join(', ');
+const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
+---
+
+<EditorialSection>
+  <div class="contact-location">
+    <div class="contact-location__text">
+      <Eyebrow>Unser Standort</Eyebrow>
+      <h2>Hier finden Sie uns.</h2>
+      <CompanyAddress />
+      <p>Die Karte öffnet sich erst, wenn Sie den folgenden Link wählen.</p>
+      <Button href={mapUrl} variant="secondary">Adresse auf der Karte ansehen</Button>
+    </div>
+    <div class="contact-location__illustration" aria-hidden="true">
+      <svg viewBox="0 0 240 180" width="240" height="180" fill="none" stroke="currentColor">
+        <path d="M12 32 228 148M12 112 228 44M52 12l60 156M178 12l-45 156" stroke-width="1.5" opacity=".35" />
+        <path d="M120 144s-38-48-38-70a38 38 0 0 1 76 0c0 22-38 70-38 70Z" stroke-width="3" />
+        <circle cx="120" cy="74" r="13" stroke-width="3" />
+      </svg>
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .contact-location,
+  .contact-location__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  .contact-location__text {
+    justify-items: start;
+  }
+
+  .contact-location__illustration {
+    display: grid;
+    min-height: 15rem;
+    place-items: center;
+    border-radius: var(--radius-lg);
+    color: var(--color-primary);
+    background: var(--color-secondary);
+  }
+
+  @media (min-width: 64em) {
+    .contact-location {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--space-12);
+    }
+  }
+</style>

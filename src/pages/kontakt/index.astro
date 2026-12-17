@@ -1,0 +1,20 @@
+---
+import ContactChannels from '../../components/sections/contact/ContactChannels.astro';
+import ContactLocation from '../../components/sections/contact/ContactLocation.astro';
+import ContactMessage from '../../components/sections/contact/ContactMessage.astro';
+import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Kontakt" description="Persönlicher Kontakt und Beratung in Offenburg.">
+  <PageIntro
+    title="Wir sind für Sie da."
+    eyebrow="Kontakt"
+    description="Ob erste Fragen zur Pflege oder konkrete Unterstützung – wir nehmen uns Zeit für Sie und Ihre Angehörigen."
+    tone="green"
+    breadcrumbs={[{ label: 'Kontakt' }]}
+  />
+  <ContactChannels />
+  <ContactMessage />
+  <ContactLocation />
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import CompanyAddress from '../../components/shared/CompanyAddress.astro';
+import { company } from '../../config/company';
+import { contact } from '../../config/contact';
+import LegalLayout from '../../layouts/LegalLayout.astro';
+---
+
+<LegalLayout title="Impressum">
+  <section>
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <CompanyAddress />
+    <p>Deutschland</p>
+  </section>
+  <section>
+    <h2>Vertreten durch</h2>
+    {company.legal.representative && <p>Geschäftsführung: {company.legal.representative}</p>}
+  </section>
+  <section>
+    <h2>Kontakt</h2>
+    {
+      contact.phone && (
+        <p>Telefon: <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a></p>
+      )
+    }
+    {contact.fax && <p>Telefax: {contact.fax}</p>}
+    {contact.email && <p>E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+  </section>
+  <section>
+    <h2>Registereintrag</h2>
+    <p>Registergericht: {company.legal.registerCourt}</p>
+    <p>Handelsregister: {company.legal.registrationNumber}</p>
+    {company.legal.vatId && <p>Umsatzsteuer-ID: {company.legal.vatId}</p>}
+  </section>
+  <section>
+    <h2>Weitere Pflichtangaben</h2>
+    <p>
+      Angaben zu Aufsicht, Berufsrecht, Berufshaftpflicht, weiteren Identifikationsnummern und
+      Verbraucherstreitbeilegung sind vor Freigabe mit den Unternehmensunterlagen abzugleichen.
+    </p>
+  </section>
+</LegalLayout>

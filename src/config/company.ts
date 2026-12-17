@@ -14,6 +14,7 @@ interface CompanyConfig {
   readonly legal: {
     readonly representative: string | null;
     readonly registrationNumber: string | null;
+    readonly registerCourt: string | null;
     readonly vatId: string | null;
   };
 }
@@ -34,6 +35,7 @@ export const company: CompanyConfig = {
   legal: {
     representative: 'Dominic Hippert',
     registrationNumber: 'HRB 720391',
+    registerCourt: 'Freiburg',
     vatId: null,
   },
 };
