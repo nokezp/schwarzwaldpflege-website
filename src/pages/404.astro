@@ -2,48 +2,78 @@
 import Container from '../components/layout/Container.astro';
 import Button from '../components/ui/Button/Button.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
+import Icon from '../components/ui/Icon.astro';
 import { contact } from '../config/contact';
 import { routes } from '../config/navigation';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Seite nicht gefunden">
-  <Container>
-    <div class="not-found">
-      <Eyebrow>Fehler 404</Eyebrow>
-      <h1>Diese Seite wurde leider nicht gefunden.</h1>
-      <p>
-        Vielleicht wurde der Link geändert oder die Seite verschoben. Gerne helfen wir Ihnen weiter
-        – auf unserer Startseite oder persönlich am Telefon.
-      </p>
-      <div class="not-found__actions">
-        <Button href={routes.home}>Zur Startseite</Button>
-        {
-          contact.phone && (
-            <Button href={`tel:${contact.phone.international}`} variant="secondary">
-              {contact.phone.display}
-            </Button>
-          )
-        }
+  <section class="not-found-section">
+    <Container>
+      <div class="not-found">
+        <span class="not-found__symbol"><Icon name="leaf" size={24} /></span>
+        <Eyebrow>Fehler 404</Eyebrow>
+        <h1>Diese Seite wurde leider nicht gefunden.</h1>
+        <p>
+          Vielleicht wurde der Link geändert oder die Seite verschoben. Gerne helfen wir Ihnen
+          weiter – auf unserer Startseite oder persönlich am Telefon.
+        </p>
+        <div class="not-found__actions">
+          <Button href={routes.home}>Zur Startseite</Button>
+          {
+            contact.phone && (
+              <Button href={`tel:${contact.phone.international}`} variant="outline">
+                {contact.phone.display}
+              </Button>
+            )
+          }
+        </div>
       </div>
-    </div>
-  </Container>
+    </Container>
+  </section>
 </BaseLayout>
 
 <style>
+  .not-found-section {
+    padding-block: var(--section-spacing-lg);
+    background: var(--color-secondary);
+  }
+
   .not-found {
     display: grid;
-    max-width: 46rem;
+    max-width: 42rem;
     gap: var(--space-6);
-    margin-inline: auto;
-    padding-block: var(--section-spacing-lg);
-    text-align: center;
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .not-found__symbol {
+    display: grid;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    place-items: center;
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    background: var(--color-pale-blossom-pink);
   }
 
   .not-found__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: var(--space-4);
+  }
+
+  @media (min-width: 64em) {
+    .not-found {
+      padding: var(--space-12);
+    }
+
+    .not-found p {
+      font-size: var(--text-body-lg);
+      line-height: var(--leading-body-lg);
+    }
   }
 </style>

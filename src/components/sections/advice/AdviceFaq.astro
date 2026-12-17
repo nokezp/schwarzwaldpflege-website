@@ -1,17 +1,18 @@
 ---
 import { adviceQuestions } from '../../../content/careAdvice';
+import Icon from '../../ui/Icon.astro';
 import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 ---
 
 <EditorialSection>
   <div class="advice-faq">
-    <SectionHeading eyebrow="Gut zu wissen">Häufig gestellte Fragen.</SectionHeading>
+    <SectionHeading eyebrow="Antworten auf einen Blick">Häufig gestellte Fragen.</SectionHeading>
     <div class="advice-faq__items">
       {
         adviceQuestions.map((item) => (
           <details>
-            <summary>{item.question}</summary>
+            <summary>{item.question}<span aria-hidden="true" class="advice-faq__chevron"><Icon name="arrow" size={18} /></span></summary>
             <p>{item.answer}</p>
           </details>
         ))
@@ -39,11 +40,31 @@ import EditorialSection from '../shared/EditorialSection.astro';
   }
 
   .advice-faq summary {
+    display: flex;
     min-height: var(--touch-target);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    list-style: none;
     padding: var(--space-4) var(--space-5);
-    color: var(--color-primary);
+    color: var(--color-text);
     font-weight: var(--weight-bold);
     cursor: pointer;
+  }
+
+  .advice-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .advice-faq__chevron {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    transform: rotate(90deg);
+  }
+
+  .advice-faq details[open] .advice-faq__chevron {
+    transform: rotate(-90deg);
   }
 
   .advice-faq summary:focus-visible {
