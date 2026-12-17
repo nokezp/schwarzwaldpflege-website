@@ -8,10 +8,18 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <section>
     <h2>1. Verantwortliche Stelle</h2>
     <CompanyAddress />
-    {contact.email && <p>E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+    {
+      contact.email && (
+        <p>
+          E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      )
+    }
     {
       contact.phone && (
-        <p>Telefon: <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a></p>
+        <p>
+          Telefon: <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
+        </p>
       )
     }
   </section>
@@ -34,8 +42,8 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
       eingebettet.
     </p>
     <p>
-      Beim Aufruf eines externen Links gelten die Datenschutzinformationen des jeweiligen
-      Anbieters. Die Hostingkonfiguration wird vor Veröffentlichung gesondert geprüft.
+      Beim Aufruf eines externen Links gelten die Datenschutzinformationen des jeweiligen Anbieters.
+      Die Hostingkonfiguration wird vor Veröffentlichung gesondert geprüft.
     </p>
   </section>
   <section>
@@ -53,10 +61,12 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <section>
     <h2>5. Ihre Rechte</h2>
     <p>
-      Nach Maßgabe der DSGVO können Ihnen Rechte auf Auskunft, Berichtigung, Löschung,
-      Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch zustehen. Sie können
-      sich bei einer Datenschutzaufsichtsbehörde beschweren.
+      Nach Maßgabe der DSGVO können Ihnen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung
+      der Verarbeitung, Datenübertragbarkeit und Widerspruch zustehen. Sie können sich bei einer
+      Datenschutzaufsichtsbehörde beschweren.
     </p>
-    <p>Die zuständigen Kontaktstellen und weitere erforderliche Hinweise werden vor Freigabe ergänzt.</p>
+    <p>
+      Die zuständigen Kontaktstellen und weitere erforderliche Hinweise werden vor Freigabe ergänzt.
+    </p>
   </section>
 </LegalLayout>

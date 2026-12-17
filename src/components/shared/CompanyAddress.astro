@@ -7,12 +7,14 @@ const locality = [postalCode, city].filter(Boolean).join(' ');
 
 <address>
   {company.legalName ?? company.name}
-  {street && (
-    <>
-      <br />
-      {street}
-    </>
-  )}
+  {
+    street && (
+      <>
+        <br />
+        {street}
+      </>
+    )
+  }
   <br />
   {locality}
 </address>

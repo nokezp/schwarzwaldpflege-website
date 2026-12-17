@@ -58,7 +58,9 @@ const directions = `https://www.openstreetmap.org/search?query=${encodeURICompon
           openingHours.map((period) => (
             <div>
               <dt>{weekdays[period.day]}</dt>
-              <dd>{period.opens} – {period.closes} Uhr</dd>
+              <dd>
+                {period.opens} – {period.closes} Uhr
+              </dd>
             </div>
           ))
         }

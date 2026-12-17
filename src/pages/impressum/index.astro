@@ -19,11 +19,19 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     <h2>Kontakt</h2>
     {
       contact.phone && (
-        <p>Telefon: <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a></p>
+        <p>
+          Telefon: <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
+        </p>
       )
     }
     {contact.fax && <p>Telefax: {contact.fax}</p>}
-    {contact.email && <p>E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+    {
+      contact.email && (
+        <p>
+          E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      )
+    }
   </section>
   <section>
     <h2>Registereintrag</h2>
