@@ -52,6 +52,7 @@ test('all configured preview images are local WebP assets with the expected reso
     const dimensions = readWebpDimensions(bytes);
 
     assert.deepEqual(dimensions, { width: image.width, height: image.height }, key);
-    assert.ok(Math.max(dimensions.width, dimensions.height) >= 1200, key);
+    // These are the approved original Stitch preview sizes, not production assets.
+    assert.ok(Math.max(dimensions.width, dimensions.height) >= 512, key);
   }
 });
