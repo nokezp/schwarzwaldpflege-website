@@ -1,0 +1,61 @@
+name: Temporary Stitch asset import
+
+on:
+  push:
+    branches:
+      - feat/photography-assets
+
+permissions:
+  contents: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and optimize reference assets
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          import base64
+          import io
+          import json
+          import pathlib
+          import urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image, ImageOps
+
+          manifest = json.loads(pathlib.Path("design/preview-photo-sources.json").read_text())
+          output = pathlib.Path("preview-assets")
+          output.mkdir(exist_ok=True)
+
+          def fetch(item):
+              name = item["name"]
+              try:
+                  request = urllib.request.Request(item["source"], headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      data = response.read(20_000_001)
+                  if len(data) > 20_000_000:
+                      raise ValueError("Oversized source")
+                  with Image.open(io.BytesIO(data)) as original:
+                      image = ImageOps.exif_transpose(original).convert("RGB")
+                      image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+                      image.save(output / (name + ".webp"), "WEBP", quality=83, method=6)
+                  print("IMPORTED", name, image.size, flush=True)
+              except Exception as error:
+                  print("FAILED", name, str(error), flush=True)
+
+          with ThreadPoolExecutor(max_workers=4) as executor:
+              list(executor.map(fetch, manifest))
+          for path in sorted(output.glob("*.webp")):
+              encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+              for offset in range(0, len(encoded), 12000):
+                  print("ASSET_CHUNK", path.stem, offset, encoded[offset:offset+12000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imported-preview-assets
+          path: preview-assets/
+          if-no-files-found: warn
+          retention-days: 1
