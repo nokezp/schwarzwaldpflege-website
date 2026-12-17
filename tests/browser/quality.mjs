@@ -18,7 +18,11 @@ const { chromium } = require('playwright');
 const axe = require('axe-core');
 const output = resolve('test-results/browser');
 const paths = [
-  ...new Set([...Object.values(routes), ...jobProfiles.map((job) => jobPath(job.slug)), '/404.html']),
+  ...new Set([
+    ...Object.values(routes),
+    ...jobProfiles.map((job) => jobPath(job.slug)),
+    '/404.html',
+  ]),
 ];
 const viewports = [
   { width: 390, height: 844 },
@@ -53,7 +57,10 @@ function recordFailure(label, error) {
 }
 
 function screenshotName(path, width) {
-  const name = path.replace(/^\/+|\/+$/g, '').replaceAll('/', '--').replace('.html', '');
+  const name = path
+    .replace(/^\/+|\/+$/g, '')
+    .replaceAll('/', '--')
+    .replace('.html', '');
 
   return `${name || 'home'}-${width}.png`;
 }
