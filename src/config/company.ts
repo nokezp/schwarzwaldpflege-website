@@ -2,6 +2,7 @@ interface CompanyConfig {
   readonly name: string;
   readonly legalName: string | null;
   readonly foundedYear: number | null;
+  readonly tagline: string;
   readonly address: {
     readonly street: string | null;
     readonly postalCode: string | null;
@@ -17,17 +18,18 @@ interface CompanyConfig {
 
 export const company: CompanyConfig = {
   name: 'Schwarzwaldpflege Offenburg',
-  legalName: null,
-  foundedYear: null,
+  legalName: 'Pflegedienst Schwarzwaldpflege Offenburg GmbH',
+  foundedYear: 1991,
+  tagline: 'Sanfte Pflege für Ihre Liebsten',
   address: {
-    street: null,
-    postalCode: null,
-    city: 'Offenburg',
+    street: 'Lehbergstraße 1',
+    postalCode: '77656',
+    city: 'Offenburg-Zunsweier',
     countryCode: 'DE',
   },
   legal: {
-    representative: null,
-    registrationNumber: null,
+    representative: 'Dominic Hippert',
+    registrationNumber: 'HRB 720391',
     vatId: null,
   },
 };

@@ -1,57 +1,22 @@
 ---
-import '../styles/global.css';
-
 import Container from '../components/layout/Container.astro';
-import Button from '../components/ui/Button/Button.astro';
-import TextLink from '../components/ui/TextLink.astro';
 import { company } from '../config/company';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>{company.name} – Entwicklung</title>
-  </head>
-  <body>
-    <main id="top">
-      <Container>
-        <div class="foundation">
-          <h1>{company.name}</h1>
-          <p>Projektgrundlage – noch keine öffentliche Website.</p>
-          <div class="foundation-actions">
-            <Button href="#design-system">Designsystem</Button>
-            <Button href="#design-system" variant="secondary">Weitere Informationen</Button>
-            <Button disabled>Nicht verfügbar</Button>
-          </div>
-          <section id="design-system">
-            <h2>Modern Botanical</h2>
-            <p>Vorschau der grundlegenden Typografie und Komponenten.</p>
-            <TextLink href="#top">Nach oben</TextLink>
-          </section>
-        </div>
-      </Container>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Entwicklung">
+  <Container>
+    <div class="foundation">
+      <h1>{company.name}</h1>
+      <p>Projektgrundlage – noch keine öffentliche Website.</p>
+    </div>
+  </Container>
+</BaseLayout>
 
 <style>
   .foundation {
     display: grid;
     gap: var(--space-6);
     padding-block: var(--section-spacing);
-  }
-
-  .foundation-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  #design-system {
-    display: grid;
-    gap: var(--space-4);
   }
 </style>

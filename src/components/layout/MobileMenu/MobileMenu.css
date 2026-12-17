@@ -1,0 +1,46 @@
+.mobile-menu__toggle {
+  display: flex;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-background);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-menu__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu__toggle::marker {
+  content: '';
+}
+
+.mobile-menu__close-icon,
+.mobile-menu[open] .mobile-menu__open-icon {
+  display: none;
+}
+
+.mobile-menu[open] .mobile-menu__close-icon {
+  display: block;
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  padding: var(--space-4) var(--page-margin) var(--space-6);
+  border-block: 1px solid var(--color-divider);
+  background: var(--color-background);
+}
+
+.mobile-menu__action {
+  display: grid;
+  padding-block-start: var(--space-4);
+}

@@ -11,8 +11,11 @@ interface ContactConfig {
 }
 
 export const contact: ContactConfig = {
-  phone: null,
-  fax: null,
-  email: null,
+  phone: {
+    display: '0781 73464',
+    international: '+4978173464',
+  },
+  fax: '0781 75688',
+  email: 'info@schwarzwaldpflege-offenburg.de',
   careersEmail: null,
 };

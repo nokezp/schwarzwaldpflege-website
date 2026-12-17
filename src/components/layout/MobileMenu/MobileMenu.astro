@@ -1,0 +1,44 @@
+---
+import './MobileMenu.css';
+
+import Button from '../../ui/Button/Button.astro';
+import { routes } from '../../../config/navigation';
+import NavigationLinks from '../NavigationLinks/NavigationLinks.astro';
+---
+
+<details class="mobile-menu">
+  <summary class="mobile-menu__toggle" aria-label="Menü">
+    <svg
+      class="mobile-menu__open-icon"
+      aria-hidden="true"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <path d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+    <svg
+      class="mobile-menu__close-icon"
+      aria-hidden="true"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </svg>
+  </summary>
+  <nav class="mobile-menu__panel" aria-label="Hauptnavigation">
+    <NavigationLinks variant="mobile" />
+    <div class="mobile-menu__action">
+      <Button href={routes.contact}>Beratung vereinbaren</Button>
+    </div>
+  </nav>
+</details>
