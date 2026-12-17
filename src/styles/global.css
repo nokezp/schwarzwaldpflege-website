@@ -1,0 +1,34 @@
+@import './tokens.css';
+@import './fonts.css';
+@import './reset.css';
+@import './typography.css';
+
+html {
+  color-scheme: light;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+body {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  color: var(--color-text);
+  background: var(--color-secondary);
+}

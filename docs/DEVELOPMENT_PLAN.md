@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation configuration is drafted. Dependency installation, lockfile, CI and actual quality checks are pending. Stitch references have not yet been imported.
+Foundation and 29 original HTML references were merged in PR #1 with the resolved lockfile. Local checks were confirmed by the maintainer. Step 02 introduces shared design foundations and CI; automated verification and security audit are pending. The original PNG screenshots and permitted local photography are still missing.
 
 ## Definition of done
 

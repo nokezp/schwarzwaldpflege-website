@@ -1,20 +1,13 @@
 # Modern Botanical — A New Spring
 
-Approved direction: contemporary, distinctive, senior-friendly, botanical and warm. Original Schwarzwaldpflege logo; Atkinson Hyperlegible; authentic photography.
+The approved source of truth is [the original Stitch design system](stitch/design-system/DESIGN.md), the four design boards and the mapped desktop and mobile references in [SCREEN_MAPPING.md](SCREEN_MAPPING.md). Do not modify the original exports.
 
-Provisional brand tokens from the selected concept:
+Use Crimson Pro for editorial headings and Atkinson Hyperlegible for body text, navigation and controls. Both families are self-hosted. Preserve the white original logo on a deep leaf green surface. Keep floral symbolism, restrained editorial composition and authentic photography.
 
-| Token | Value |
-| --- | --- |
-| Warm White | #F9FAF6 |
-| Spring Green | #E1EDD9 |
-| Powder Blue | #DFEDF5 |
-| Blossom Pink | #F3E5EB |
-| Leaf Green | #386A55 |
-| Dark Ink | #253A42 |
+The implemented light palette, typography, spacing, shape and motion tokens live in `src/styles/tokens.css`. The six primary colors are warm white #F9FAF6, spring green #E1EDD9, powder blue #DFEDF5, blossom pink #F3E5EB, leaf green #386A55 and dark ink #253A42. The full semantic palette is in the original design system.
 
-Body text 18–20px, interactive targets at least 48px as a project target, visible focus, strong contrast and clear navigation. Use WCAG 2.2 AA as the design target; verify in implementation.
+Default body text is 18px; large body text is 20px. Desktop display headings are 60px and mobile display headings 32px at the default root size. The container is 1320px including padding; mobile margins are 20px and tablet/desktop margins 32px. Desktop section spacing is 80–96px; mobile is 56px. Use 48px minimum interactive targets and 52px standard buttons. Respect visible focus and reduced motion.
 
-Original Stitch exports and screenshots must be added to design/stitch before implementation. They are the visual source of truth; these preliminary tokens do not override the approved screens. Preserve floral symbolism and avoid generic card grids, unnecessary features and Tailwind-style redesigns.
+Light theme only for the initial website; the dark palette in the Stitch export is retained as a reference, not a feature request. Use the actual design board instead of inventing new component styles. Follow [IMPLEMENTATION_RULES.md](IMPLEMENTATION_RULES.md).
 
-Reference: https://www.schwarzwaldpflege-offenburg.de/
+Original PNG screenshots and local licensed photography are still missing. Visual comparison and WCAG conformance must be verified during page implementation. No invented company facts or unapproved assets may be published.
