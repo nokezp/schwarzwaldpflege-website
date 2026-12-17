@@ -1,0 +1,62 @@
+---
+import { adviceQuestions } from '../../../content/careAdvice';
+import EditorialSection from '../shared/EditorialSection.astro';
+---
+
+<EditorialSection>
+  <div class="advice-faq">
+    <h2>Häufig gestellte Fragen.</h2>
+    <div class="advice-faq__items">
+      {
+        adviceQuestions.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .advice-faq {
+    display: grid;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .advice-faq__items {
+    overflow: hidden;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-pure);
+  }
+
+  .advice-faq details + details {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .advice-faq summary {
+    min-height: var(--touch-target);
+    padding: var(--space-4) var(--space-5);
+    color: var(--color-primary);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+
+  .advice-faq summary:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .advice-faq details p {
+    padding: 0 var(--space-5) var(--space-5);
+  }
+
+  @media (min-width: 64em) {
+    .advice-faq {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-12);
+    }
+  }
+</style>

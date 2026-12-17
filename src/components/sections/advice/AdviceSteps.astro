@@ -1,0 +1,59 @@
+---
+import { adviceSteps } from '../../../content/careAdvice';
+import EditorialSection from '../shared/EditorialSection.astro';
+---
+
+<EditorialSection tone="green">
+  <div class="advice-steps">
+    <h2>Ihr Weg zur passenden Unterstützung.</h2>
+    <ol>
+      {
+        adviceSteps.map((step, index) => (
+          <li>
+            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</EditorialSection>
+
+<style>
+  .advice-steps {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .advice-steps ol {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .advice-steps li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .advice-steps li > span {
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: var(--text-headline-md);
+  }
+
+  @media (min-width: 64em) {
+    .advice-steps ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import Container from '../../layout/Container.astro';
+
+interface Props {
+  tone?: 'warm' | 'green' | 'blue' | 'pink';
+  id?: string;
+  compact?: boolean;
+}
+
+const { tone = 'warm', id, compact = false } = Astro.props;
+---
+
+<section {id} class:list={['editorial-section', `editorial-section--${tone}`, { compact }]}>
+  <Container>
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .editorial-section {
+    padding-block: var(--section-spacing-lg);
+    scroll-margin-top: 6rem;
+  }
+
+  .editorial-section.compact {
+    padding-block: var(--section-spacing);
+  }
+
+  .editorial-section--green {
+    background: var(--color-secondary);
+  }
+
+  .editorial-section--blue {
+    background: var(--color-tertiary);
+  }
+
+  .editorial-section--pink {
+    background: var(--color-pale-blossom-pink);
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import EditorialImage from '../../ui/EditorialImage.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import EditorialSection from './EditorialSection.astro';
+
+interface Feature {
+  readonly title: string;
+  readonly description?: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  items: readonly Feature[];
+  tone?: 'warm' | 'green' | 'blue' | 'pink';
+  imagePlaceholder?: string;
+}
+
+const { title, eyebrow, description, items, tone, imagePlaceholder } = Astro.props;
+---
+
+<EditorialSection {tone}>
+  <div class="feature-list">
+    <div class="feature-list__intro">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+      {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} />}
+    </div>
+    <ul class="feature-list__items">
+      {
+        items.map((item) => (
+          <li>
+            <span class="feature-list__check" aria-hidden="true">✓</span>
+            <div>
+              <h3>{item.title}</h3>
+              {item.description && <p>{item.description}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</EditorialSection>
+
+<style>
+  .feature-list,
+  .feature-list__intro {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  .feature-list__items {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .feature-list__items li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .feature-list__items h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-title-lg);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-title-lg);
+  }
+
+  .feature-list__items p {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .feature-list__check {
+    color: var(--color-primary);
+    font-weight: var(--weight-bold);
+  }
+
+  @media (min-width: 64em) {
+    .feature-list {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-12);
+    }
+  }
+</style>
