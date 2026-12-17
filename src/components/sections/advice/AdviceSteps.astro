@@ -1,11 +1,14 @@
 ---
 import { adviceSteps } from '../../../content/careAdvice';
+import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 ---
 
 <EditorialSection tone="green">
   <div class="advice-steps">
-    <h2>Ihr Weg zur passenden Unterstützung.</h2>
+    <SectionHeading eyebrow="So läuft die Beratung ab"
+      >Ihr Weg zur passenden Unterstützung.</SectionHeading
+    >
     <ol>
       {
         adviceSteps.map((step, index) => (

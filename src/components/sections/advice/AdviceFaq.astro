@@ -1,11 +1,12 @@
 ---
 import { adviceQuestions } from '../../../content/careAdvice';
+import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 ---
 
 <EditorialSection>
   <div class="advice-faq">
-    <h2>Häufig gestellte Fragen.</h2>
+    <SectionHeading eyebrow="Gut zu wissen">Häufig gestellte Fragen.</SectionHeading>
     <div class="advice-faq__items">
       {
         adviceQuestions.map((item) => (

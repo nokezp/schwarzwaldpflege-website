@@ -1,49 +1,84 @@
 ---
+import { company } from '../../../config/company';
+import { contact } from '../../../config/contact';
 import { jobPath, jobProfiles } from '../../../content/jobs';
 import Button from '../../ui/Button/Button.astro';
-import TextLink from '../../ui/TextLink.astro';
+import Icon from '../../ui/Icon.astro';
+import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
-import ApplicationActions from './ApplicationActions.astro';
+
+const email = contact.careersEmail ?? contact.email;
+const applicationHref = email ? `mailto:${email}?subject=Initiativbewerbung` : '#bewerbung';
 ---
 
 <EditorialSection id="offene-stellen">
   <div class="job-listings">
-    <h2>Finde deinen Platz bei uns.</h2>
-    <p>
-      Diese Tätigkeitsprofile werden auf unserer bisherigen Website genannt. Frag gerne nach, welche
-      Stellen aktuell verfügbar sind.
-    </p>
+    <div class="job-listings__intro">
+      <SectionHeading eyebrow="Stellenangebote (m/w/d)">Finde deinen Platz bei uns.</SectionHeading>
+      <p>
+        Wir freuen uns über Verstärkung in unserem Team. Frag gerne nach, welche Stellen aktuell
+        verfügbar sind.
+      </p>
+    </div>
     <ul class="job-listings__list">
       {
         jobProfiles.map((job) => (
           <li>
             <div class="job-listings__description">
+              <div class="job-listings__meta">
+                <span>
+                  <Icon name="pin" size={18} /> {company.address.city}
+                </span>
+                {job.workScope && (
+                  <span>
+                    <Icon name="clock" size={18} /> {job.workScope}
+                  </span>
+                )}
+              </div>
               <h3>{job.title}</h3>
               <p>{job.description}</p>
-              {job.workScope && <p>{job.workScope}</p>}
             </div>
-            <Button href={jobPath(job.slug)} variant="secondary">
-              Profil ansehen
-            </Button>
+            <div class="job-listings__action">
+              <Button href={jobPath(job.slug)} variant="secondary">
+                Stelle ansehen
+              </Button>
+            </div>
           </li>
         ))
       }
     </ul>
     <div class="job-listings__initiative">
-      <h3>Nicht das Passende dabei?</h3>
-      <p>Schreib uns gerne initiativ. Wir freuen uns darauf, dich kennenzulernen.</p>
-      <ApplicationActions label="Initiativ bewerben" />
-      <TextLink href="#bewerbung">Zum persönlichen Kontakt</TextLink>
+      <div class="job-listings__description">
+        <h3>Nicht die passende Position dabei?</h3>
+        <p>Schreib uns gerne initiativ. Wir freuen uns darauf, dich kennenzulernen.</p>
+      </div>
+      <div class="job-listings__action">
+        <Button href={applicationHref} icon="mail">Initiativ bewerben</Button>
+      </div>
     </div>
   </div>
 </EditorialSection>
 
 <style>
-  .job-listings,
-  .job-listings__description,
-  .job-listings__initiative {
+  .job-listings {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-8);
+  }
+
+  .job-listings__intro,
+  .job-listings__description {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .job-listings__intro {
+    max-width: 42rem;
+  }
+
+  .job-listings__intro > p {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
   }
 
   .job-listings__list {
@@ -53,12 +88,50 @@ import ApplicationActions from './ApplicationActions.astro';
     list-style: none;
   }
 
-  .job-listings__list li {
+  .job-listings__list li,
+  .job-listings__initiative {
     display: grid;
     align-items: center;
     gap: var(--space-5);
+  }
+
+  .job-listings__list li {
     padding-block: var(--space-6);
     border-bottom: 1px solid var(--color-divider);
+  }
+
+  .job-listings__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    color: var(--color-primary);
+    font-size: var(--text-label-sm);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-label-sm);
+  }
+
+  .job-listings__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .job-listings__list h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-title-lg);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-title-lg);
+  }
+
+  .job-listings__description > p {
+    max-width: 65ch;
+    color: var(--color-text-muted);
+  }
+
+  .job-listings__action {
+    display: flex;
+    align-items: center;
   }
 
   .job-listings__initiative {
@@ -67,11 +140,32 @@ import ApplicationActions from './ApplicationActions.astro';
     background: var(--color-surface-mist);
   }
 
+  .job-listings__initiative h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-title-lg);
+    font-weight: var(--weight-bold);
+  }
+
   @media (min-width: 64em) {
-    .job-listings__list li {
+    .job-listings__list li,
+    .job-listings__initiative {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      justify-items: start;
       gap: var(--space-8);
+    }
+
+    .job-listings__list li {
+      padding-block: var(--space-8);
+    }
+
+    .job-listings__list h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-headline-md);
+      font-weight: var(--weight-display);
+      line-height: var(--leading-headline-md);
+    }
+
+    .job-listings__action {
+      justify-content: flex-end;
     }
   }
 </style>

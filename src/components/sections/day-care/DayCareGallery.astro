@@ -1,12 +1,13 @@
 ---
 import { dayCareGallery } from '../../../content/dayCare';
 import EditorialImage from '../../ui/EditorialImage.astro';
+import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 ---
 
 <EditorialSection>
   <div class="day-care-gallery">
-    <h2>Einblicke in unser Erzählcafé.</h2>
+    <SectionHeading eyebrow="Impressionen">Einblicke in unser Erzählcafé.</SectionHeading>
     <p>Für die Designvorschau sind hier noch keine freigegebenen Fotos hinterlegt.</p>
     <div class="day-care-gallery__images">
       {dayCareGallery.map((placeholder) => <EditorialImage {placeholder} />)}

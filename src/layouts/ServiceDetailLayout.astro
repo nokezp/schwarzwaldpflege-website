@@ -27,10 +27,20 @@ const features = detail.features.map((title) => ({ title }));
     tone={service.tint}
     {breadcrumbs}
   />
-  <EditorialSplit title={detail.headline} imagePlaceholder={service.title} imageSide="right">
+  <EditorialSplit
+    title={detail.headline}
+    eyebrow="Persönliche Betreuung"
+    imagePlaceholder={service.title}
+    imageSide="right"
+  >
     {detail.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
   </EditorialSplit>
-  <FeatureList title="Wie wir Sie im Alltag unterstützen" items={features} tone="green" />
+  <FeatureList
+    title="Wie wir Sie im Alltag unterstützen"
+    eyebrow="Unsere Unterstützung"
+    items={features}
+    tone="green"
+  />
   <ContactCallout
     title="Welche Unterstützung passt zu Ihnen?"
     description="Wir nehmen uns Zeit für Ihre Fragen und besprechen gemeinsam die passenden Möglichkeiten."
