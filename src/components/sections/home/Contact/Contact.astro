@@ -26,11 +26,7 @@ const address = [street, locality].filter(Boolean).join(' · ');
             </a>
           )
         }
-        {
-          contact.email && (
-            <Button href={`mailto:${contact.email}`}>Beratung vereinbaren</Button>
-          )
-        }
+        {contact.email && <Button href={`mailto:${contact.email}`}>Beratung vereinbaren</Button>}
       </div>
       <dl class="home-contact__details">
         {

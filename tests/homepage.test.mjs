@@ -10,7 +10,10 @@ test('homepage includes the five ordered editorial sections and six services', a
   const offsets = sections.map((id) => html.indexOf(`id="${id}"`));
 
   assert.ok(offsets.every((offset) => offset >= 0));
-  assert.deepEqual(offsets, [...offsets].sort((a, b) => a - b));
+  assert.deepEqual(
+    offsets,
+    [...offsets].sort((a, b) => a - b),
+  );
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
   assert.equal(services.length, 6);
 
