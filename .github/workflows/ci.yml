@@ -38,5 +38,11 @@ jobs:
       - name: Lint, formatting, types and build
         run: corepack yarn check
 
+      - name: Show exact formatting diff on failure
+        if: failure()
+        run: |
+          corepack yarn format
+          git diff -- src/ tests/
+
       - name: Audit dependencies
         run: corepack yarn npm audit --all --recursive
