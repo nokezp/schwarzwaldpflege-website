@@ -57,7 +57,19 @@
   border-color: var(--color-primary);
 }
 
-.button--secondary:active {
+.button--outline {
+  color: var(--color-text);
+  background: var(--color-background);
+  border-color: var(--color-border);
+}
+
+.button--outline:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.button--secondary:active,
+.button--outline:active {
   background: var(--color-surface-mist);
 }
 

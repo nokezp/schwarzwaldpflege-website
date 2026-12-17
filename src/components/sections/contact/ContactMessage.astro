@@ -9,13 +9,17 @@ import EditorialSection from '../shared/EditorialSection.astro';
 
 <EditorialSection tone="blue" id="kontakt-formular">
   <div class="contact-message">
-    <Eyebrow>Persönlicher Kontakt</Eyebrow>
+    <div class="contact-message__intro">
+    <Eyebrow>Nachricht senden</Eyebrow>
     <h2>Schreiben Sie uns.</h2>
     <p>
       Schildern Sie uns kurz Ihr Anliegen per E-Mail. Bitte senden Sie keine sensiblen
       Gesundheitsdaten oder medizinischen Unterlagen über unverschlüsselte E-Mails.
     </p>
+    </div>
     <div class="contact-message__actions">
+      <h3>Kontakt per E-Mail</h3>
+      <p>Öffnen Sie Ihr E-Mail-Programm, um uns eine Nachricht zu schreiben.</p>
       {contact.email && <Button href={`mailto:${contact.email}`}>E-Mail schreiben</Button>}
       <TextLink href={routes.privacy}>Datenschutzhinweise lesen</TextLink>
     </div>
@@ -25,15 +29,34 @@ import EditorialSection from '../shared/EditorialSection.astro';
 <style>
   .contact-message {
     display: grid;
-    max-width: 46rem;
     gap: var(--space-5);
     margin-inline: auto;
   }
 
+  .contact-message__intro,
   .contact-message__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
+    align-content: start;
     gap: var(--space-4);
+  }
+
+  .contact-message__actions {
+    justify-items: start;
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  @media (min-width: 64em) {
+    .contact-message {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 4rem;
+    }
+
+    .contact-message__actions {
+      padding: 2.5rem;
+    }
   }
 </style>

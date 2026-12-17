@@ -15,7 +15,7 @@ const { label = 'Persönliche Beratung vereinbaren', href = routes.contact } = A
   <Button {href} icon="calendar">{label}</Button>
   {
     contact.phone && (
-      <Button href={`tel:${contact.phone.international}`} variant="secondary">
+      <Button href={`tel:${contact.phone.international}`} variant="outline">
         Jetzt anrufen
       </Button>
     )

@@ -13,7 +13,7 @@ const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
 <EditorialSection>
   <div class="contact-location">
     <div class="contact-location__text">
-      <Eyebrow>Unser Standort</Eyebrow>
+      <Eyebrow>Standort Offenburg-Zunsweier</Eyebrow>
       <h2>Hier finden Sie uns.</h2>
       <CompanyAddress />
       <p>Die Karte öffnet sich erst, wenn Sie den folgenden Link wählen.</p>
@@ -55,7 +55,7 @@ const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
 
   @media (min-width: 64em) {
     .contact-location {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       align-items: center;
       gap: var(--space-12);
     }

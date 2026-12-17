@@ -25,6 +25,8 @@ const address = [street, locality].filter(Boolean).join(' · ');
       <Eyebrow>Persönlicher Kontakt</Eyebrow>
       <h2>{title}</h2>
       <p>{description}</p>
+    </div>
+    <div class="contact-callout__actions">
       <ContactActions {label} />
     </div>
     {
@@ -58,6 +60,10 @@ const address = [street, locality].filter(Boolean).join(' · ');
     align-content: start;
   }
 
+  .contact-callout__actions {
+    min-width: 0;
+  }
+
   .contact-callout__copy p {
     max-width: 65ch;
   }
@@ -80,10 +86,32 @@ const address = [street, locality].filter(Boolean).join(' · ');
   }
 
   @media (min-width: 64em) {
+    .contact-callout:not(.has-details) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
     .contact-callout.has-details {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: center;
-      gap: var(--space-12);
+      grid-template-areas: 'copy details' 'actions details';
+      align-items: start;
+      column-gap: var(--space-12);
+      row-gap: var(--space-5);
+    }
+
+    .has-details .contact-callout__copy {
+      grid-area: copy;
+      align-self: end;
+    }
+
+    .has-details .contact-callout__actions {
+      grid-area: actions;
+    }
+
+    .has-details .contact-callout__details {
+      grid-area: details;
+      align-self: center;
     }
   }
 </style>
