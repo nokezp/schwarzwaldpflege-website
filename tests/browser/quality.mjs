@@ -132,6 +132,38 @@ async function inspectPage(browser, path, viewport, fullReview) {
         .reduce((bytes, entry) => bytes + (entry.transferSize ?? 0), 0),
     }));
 
+    const serviceRows = await page.locator('.service-row').evaluateAll((rows) =>
+      rows.map((row) => {
+        const bounds = (selector) => row.querySelector(selector).getBoundingClientRect();
+        const title = bounds('.service-row__title');
+        const description = bounds('p');
+        const link = bounds('.service-row__link');
+
+        return {
+          title: { x: title.x, width: title.width, bottom: title.bottom },
+          description: { x: description.x, width: description.width, y: description.y },
+          link: { x: link.x },
+        };
+      }),
+    );
+
+    for (const row of serviceRows) {
+      assert.ok(row.description.width >= 160, 'Service description is too narrow');
+      assert.ok(row.description.y >= row.title.bottom - 1, 'Service text overlaps its heading');
+
+      if (viewport.width >= 1024) {
+        assert.ok(Math.abs(row.description.x - row.title.x) <= 1, 'Service text is misaligned');
+        assert.ok(
+          Math.abs(row.description.width - row.title.width) <= 1,
+          'Service description must fill the title column',
+        );
+        assert.ok(
+          row.description.x + row.description.width <= row.link.x + 1,
+          'Service description overlaps its link',
+        );
+      }
+    }
+
     const fonts = await page.evaluate(async () => {
       const body = await document.fonts.load('400 18px "Atkinson Hyperlegible"');
       const heading = await document.fonts.load('500 32px "Crimson Pro"');
