@@ -1,11 +1,12 @@
 ---
 import { dayCareBenefits } from '../../../content/dayCare';
+import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 ---
 
 <EditorialSection tone="green">
   <div class="day-care-benefits">
-    <h2>Ein gutes Gefühl – für die ganze Familie.</h2>
+    <SectionHeading eyebrow="Vorteile für Gäste & Angehörige">Ein gutes Gefühl – für die ganze Familie.</SectionHeading>
     <div class="day-care-benefits__grid">
       {
         dayCareBenefits.map((group) => (

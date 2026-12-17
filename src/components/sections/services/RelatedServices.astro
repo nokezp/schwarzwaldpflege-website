@@ -1,6 +1,7 @@
 ---
 import { services } from '../../../content/services';
 import TextLink from '../../ui/TextLink.astro';
+import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 
 interface Props {
@@ -13,7 +14,7 @@ const related = services.filter((service) => service.slug !== currentSlug);
 
 <EditorialSection compact>
   <div class="related-services">
-    <h2>Weitere Leistungen im Überblick</h2>
+    <SectionHeading eyebrow="Weitere Unterstützung">Weitere Leistungen im Überblick</SectionHeading>
     <ul>
       {
         related.map((service) => (
