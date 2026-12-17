@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { recruiting = false } = Astro.props;
-const email = recruiting ? contact.careersEmail ?? contact.email : contact.email;
+const email = recruiting ? (contact.careersEmail ?? contact.email) : contact.email;
 const { street, postalCode, city } = company.address;
 const locality = [postalCode, city].filter(Boolean).join(' ');
 const address = [street, locality].filter(Boolean).join(' · ');
@@ -26,7 +26,9 @@ const address = [street, locality].filter(Boolean).join(' · ');
     email && (
       <div>
         <dt>E-Mail</dt>
-        <dd><a href={`mailto:${email}`}>{email}</a></dd>
+        <dd>
+          <a href={`mailto:${email}`}>{email}</a>
+        </dd>
       </div>
     )
   }

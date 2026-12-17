@@ -7,7 +7,12 @@ async function readRoute(route) {
 }
 
 test('shared contact sections put the telephone outside the compact details card', async () => {
-  for (const route of ['/tagespflege/', '/ueber-uns/', '/karriere/', '/leistungen/pflegeberatung/']) {
+  for (const route of [
+    '/tagespflege/',
+    '/ueber-uns/',
+    '/karriere/',
+    '/leistungen/pflegeberatung/',
+  ]) {
     const html = await readRoute(route);
 
     assert.ok(html.includes('class="contact-phone'));
