@@ -1,0 +1,115 @@
+---
+import type { ServiceSummary } from '../../../../content/services';
+import TextLink from '../../../ui/TextLink.astro';
+
+interface Props {
+  service: ServiceSummary;
+}
+
+const { service } = Astro.props;
+---
+
+<li class="service-row">
+  <div class:list={['service-row__icon', `service-row__icon--${service.tint}`]}>
+    <svg
+      aria-hidden="true"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d={service.iconPath}></path>
+    </svg>
+  </div>
+  <div class="service-row__title">
+    <h3>{service.title}</h3>
+    <span>{service.flower} · {service.meaning}</span>
+  </div>
+  <p>{service.description}</p>
+  <div class="service-row__link">
+    <TextLink href={service.href}>Mehr erfahren</TextLink>
+  </div>
+</li>
+
+<style>
+  .service-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .service-row__icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+  }
+
+  .service-row__icon--green {
+    background: var(--color-secondary);
+  }
+
+  .service-row__icon--blue {
+    background: var(--color-tertiary);
+  }
+
+  .service-row__icon--pink {
+    background: var(--color-pale-blossom-pink);
+  }
+
+  .service-row__title h3 {
+    font-family: var(--font-body);
+    font-size: var(--text-title-lg);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-title-lg);
+    letter-spacing: 0;
+  }
+
+  .service-row__title span {
+    display: block;
+    color: var(--color-primary);
+    font-size: var(--text-label-sm);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-label-sm);
+  }
+
+  .service-row p,
+  .service-row__link {
+    grid-column: 1 / -1;
+  }
+
+  .service-row p {
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64em) {
+    .service-row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-2) var(--space-6);
+      padding-block: 1.75rem;
+    }
+
+    .service-row__icon {
+      grid-row: 1 / 3;
+    }
+
+    .service-row p {
+      grid-column: 2;
+    }
+
+    .service-row__link {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { company } from '../../../../config/company';
+import { homepageImages } from '../../../../config/previewImages';
+import Container from '../../../layout/Container.astro';
+import EditorialImage from '../../../ui/EditorialImage.astro';
+import Eyebrow from '../../../ui/Eyebrow.astro';
+---
+
+<section class="about" id="ueber-uns" aria-labelledby="about-heading">
+  <Container>
+    <div class="about__grid">
+      <div class="about__heading">
+        <Eyebrow>
+          Über uns
+          {company.foundedYear !== null && ` · Seit ${company.foundedYear}`}
+        </Eyebrow>
+        <h2 id="about-heading">Mit Herz und Erfahrung für Sie da.</h2>
+      </div>
+      <div class="about__image">
+        <EditorialImage {...homepageImages.team} />
+      </div>
+      <div class="about__copy">
+        <p>
+          {company.name} begleitet Menschen im Raum Offenburg und Zunsweier
+          {company.foundedYear !== null && ` seit ${company.foundedYear}`}
+          mit persönlicher Pflege und echter Zuwendung.
+        </p>
+        <p>
+          Was uns wichtig ist: Zeit für den einzelnen Menschen, respektvolle Begegnung auf Augenhöhe
+          und eine tiefe Verbundenheit mit unserer Region.
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .about {
+    padding-block: var(--section-spacing-lg);
+    background: var(--color-secondary);
+  }
+
+  .about__grid,
+  .about__heading,
+  .about__copy {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .about__heading h2 {
+    text-wrap: balance;
+  }
+
+  @media (min-width: 64em) {
+    .about__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: 'heading image' 'copy image';
+      align-items: center;
+      column-gap: 4rem;
+      row-gap: var(--space-6);
+    }
+
+    .about__heading {
+      grid-area: heading;
+      align-self: end;
+    }
+
+    .about__image {
+      grid-area: image;
+    }
+
+    .about__copy {
+      grid-area: copy;
+      align-self: start;
+    }
+
+    .about__copy p:first-child {
+      font-size: var(--text-body-lg);
+      line-height: var(--leading-body-lg);
+    }
+  }
+</style>
