@@ -1,0 +1,57 @@
+---
+import './Footer.css';
+
+import { company } from '../../../config/company';
+import { contact } from '../../../config/contact';
+import { legalNavigation, navigation } from '../../../config/navigation';
+import BrandLogo from '../BrandLogo.astro';
+
+const { street, postalCode, city } = company.address;
+const locality = [postalCode, city].filter(Boolean).join(' ');
+const address = [street, locality].filter(Boolean).join(' · ');
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__columns">
+      <div class="site-footer__brand">
+        <BrandLogo placement="footer" />
+        <p>
+          {company.tagline}
+          {company.foundedYear !== null && ` · Seit ${company.foundedYear}`}
+        </p>
+      </div>
+
+      <div class="site-footer__contact">
+        <h2 class="site-footer__label">Kontakt</h2>
+        {
+          contact.phone && (
+            <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
+          )
+        }
+        {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+        {address && <address>{address}</address>}
+      </div>
+
+      <nav class="site-footer__navigation" aria-label="Footer-Navigation">
+        <h2 class="site-footer__label">Navigation</h2>
+        {
+          navigation.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">© {company.legalName ?? company.name}</p>
+      <nav class="site-footer__legal" aria-label="Rechtliche Informationen">
+        {
+          legalNavigation.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,46 @@
+.phone-link {
+  display: inline-flex;
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone-link svg {
+  flex-shrink: 0;
+}
+
+.phone-link--desktop:hover {
+  text-decoration: underline;
+}
+
+.phone-link--mobile {
+  gap: 0.375rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  font-size: var(--text-label-sm);
+  line-height: var(--leading-label-sm);
+}
+
+.phone-link--mobile:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary-hover);
+}
+
+@media (max-width: 22em) {
+  .phone-link--mobile {
+    padding-inline: var(--space-2);
+  }
+
+  .phone-link--mobile .phone-link__number {
+    display: none;
+  }
+}

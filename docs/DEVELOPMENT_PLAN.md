@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation and 29 original HTML references were merged in PR #1 with the resolved lockfile. Local checks were confirmed by the maintainer. Step 02 introduces shared design foundations and CI; automated verification and security audit are pending. The original PNG screenshots and permitted local photography are still missing.
+Foundation and 29 original HTML references were merged in PR #1. Design tokens, self-hosted fonts, reusable primitives and dependency-audited CI were merged in PR #2. Step 03 introduces the shared layout and static smoke tests; visual and keyboard review remains pending. Original PNG screenshots and permitted local photography are still missing. The preview remains noindex and links to planned routes that will be implemented in later milestones.
 
 ## Definition of done
 

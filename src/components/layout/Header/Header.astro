@@ -1,0 +1,33 @@
+---
+import './Header.css';
+
+import { company } from '../../../config/company';
+import { routes } from '../../../config/navigation';
+import Button from '../../ui/Button/Button.astro';
+import BrandLogo from '../BrandLogo.astro';
+import MobileMenu from '../MobileMenu/MobileMenu.astro';
+import NavigationLinks from '../NavigationLinks/NavigationLinks.astro';
+import PhoneLink from '../PhoneLink/PhoneLink.astro';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href={routes.home} aria-label={`${company.name} – Startseite`}>
+      <BrandLogo />
+    </a>
+
+    <nav class="site-header__navigation" aria-label="Hauptnavigation">
+      <NavigationLinks />
+    </nav>
+
+    <div class="site-header__desktop-actions">
+      <PhoneLink />
+      <Button href={routes.contact}>Beratung vereinbaren</Button>
+    </div>
+
+    <div class="site-header__mobile-actions">
+      <PhoneLink variant="mobile" />
+      <MobileMenu />
+    </div>
+  </div>
+</header>

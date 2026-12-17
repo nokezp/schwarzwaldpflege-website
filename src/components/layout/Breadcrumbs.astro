@@ -1,0 +1,61 @@
+---
+import { routes } from '../../config/navigation';
+
+interface BreadcrumbItem {
+  readonly label: string;
+  readonly href?: string;
+}
+
+interface Props {
+  items: readonly BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const breadcrumbs = [{ label: 'Startseite', href: routes.home }, ...items];
+---
+
+<nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+  <ol>
+    {
+      breadcrumbs.map((item, index) => (
+        <li>
+          {index > 0 && <span aria-hidden="true">/</span>}
+          {index === breadcrumbs.length - 1 ? (
+            <span aria-current="page">{item.label}</span>
+          ) : item.href ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span>{item.label}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .breadcrumbs a {
+    display: inline-flex;
+    min-height: var(--touch-target);
+    align-items: center;
+  }
+
+  .breadcrumbs [aria-current='page'] {
+    font-weight: var(--weight-bold);
+  }
+</style>

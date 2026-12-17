@@ -6,4 +6,12 @@ interface OpeningPeriod {
   readonly closes: string;
 }
 
-export const openingHours: readonly OpeningPeriod[] = [];
+const officePeriod = { opens: '09:00', closes: '15:00' } as const;
+
+export const openingHours: readonly OpeningPeriod[] = [
+  { day: 'Monday', ...officePeriod },
+  { day: 'Tuesday', ...officePeriod },
+  { day: 'Wednesday', ...officePeriod },
+  { day: 'Thursday', ...officePeriod },
+  { day: 'Friday', ...officePeriod },
+];
