@@ -1,4 +1,4 @@
-import { routes } from '../config/navigation';
+import { routes } from '../config/navigation.ts';
 
 export interface ServiceSummary {
   readonly slug: string;
