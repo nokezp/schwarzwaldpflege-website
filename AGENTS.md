@@ -16,3 +16,11 @@ Read docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md and design/DESIGN.md before 
 ## Control flow
 
 Always use braces and multiline bodies for if/else, for, for-in, for-of, while and do-while statements, even for a single return, continue or break. No inline control-flow bodies. Separate functions and methods with blank lines. Pin Node.js to 26.15.0 and Yarn to 4.19.0; review security releases before upgrading.
+
+## Centralized business configuration
+
+- Keep public, mutable company data in typed, read-only modules under `src/config/`: company identity, legal details, addresses, contact channels, opening hours, social links, navigation and site-wide SEO defaults.
+- Never hardcode or duplicate these values in pages, components, templates, CSS, structured data or Markdown content. Import the relevant configuration or pass it as typed props. Derive telephone, email, directions and canonical links from their source values; never maintain duplicate link strings.
+- Keep service descriptions, vacancies and other editorial content in content collections when implemented; do not turn every sentence into a configuration constant.
+- Use environment variables for deployment-specific overrides and server-only secrets. Never expose SMTP credentials, tokens or private keys in browser code or static HTML. Public business information is not a secret.
+- Unknown or unverified values remain null or empty collections until confirmed. Omit unavailable contact actions and metadata rather than publishing placeholders or invented details. Rebuild static output after configuration changes.

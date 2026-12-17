@@ -26,3 +26,7 @@ A contact endpoint may later be added as a small serverless function after hosti
 | design | Approved design references |
 
 Shared components must not depend on pages. Keep data separate from presentation. Prefer direct imports. Add directories and dependencies only when needed.
+
+## Business data
+
+Public business data is maintained in domain-specific TypeScript modules under `src/config/`. Pages, shared components and SEO metadata consume those values without duplication. Editorial content stays separate in content collections. Secrets remain server-only environment variables. Changing public configuration requires rebuilding the static website.
