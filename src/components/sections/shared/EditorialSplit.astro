@@ -11,13 +11,14 @@ interface Props {
   imageSide?: 'left' | 'right';
   id?: string;
   imageWidth?: 'half' | 'narrow' | 'wide';
+  imageFirstOnMobile?: boolean;
 }
 
-const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id, imageWidth = 'half' } = Astro.props;
+const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id, imageWidth = 'half', imageFirstOnMobile = false } = Astro.props;
 ---
 
 <EditorialSection {tone} {id}>
-  <div class:list={['editorial-split', `editorial-split--${imageSide}`, `editorial-split--${imageWidth}`]}>
+  <div class:list={['editorial-split', `editorial-split--${imageSide}`, `editorial-split--${imageWidth}`, { 'image-first-mobile': imageFirstOnMobile }]}>
     <div class="editorial-split__heading">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2>{title}</h2>
@@ -42,6 +43,12 @@ const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id, imageWid
 
   .editorial-split__heading h2 {
     text-wrap: balance;
+  }
+
+  @media (max-width: 63.999em) {
+    .editorial-split.image-first-mobile .editorial-split__image {
+      grid-row: 1;
+    }
   }
 
   @media (min-width: 64em) {

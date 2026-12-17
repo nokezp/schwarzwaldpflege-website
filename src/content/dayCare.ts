@@ -1,22 +1,27 @@
 export const dayCareActivities = [
   {
     title: 'Gemeinsame Mahlzeiten',
+    icon: 'coffee',
     description: 'Gesellige Kaffeerunden und vertraute Tischrituale.',
   },
   {
     title: 'Gespräche und Begegnungen',
+    icon: 'message',
     description: 'Austausch mit Gleichaltrigen und gemeinsames Erinnern.',
   },
   {
     title: 'Kreative Beschäftigung',
+    icon: 'leaf',
     description: 'Basteln, singen, spielen, lesen, kochen oder backen.',
   },
   {
     title: 'Bewegung und Aktivität',
+    icon: 'activity',
     description: 'Sanfte Bewegung und gemeinsame Aktivitäten.',
   },
   {
     title: 'Entspannung und Ruhe',
+    icon: 'heart',
     description: 'Ruhige Rückzugsmomente ganz nach Ihrem Tempo.',
   },
 ] as const;

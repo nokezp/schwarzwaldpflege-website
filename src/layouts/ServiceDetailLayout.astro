@@ -37,6 +37,7 @@ const introduction = service.slug === 'ambulante-pflege'
     eyebrow="Persönliche Betreuung"
     imagePlaceholder={service.title}
     imageSide="left"
+    imageFirstOnMobile
   >
     {detail.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
   </EditorialSplit>

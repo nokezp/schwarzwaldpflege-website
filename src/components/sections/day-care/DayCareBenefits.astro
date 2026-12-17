@@ -1,12 +1,13 @@
 ---
 import { dayCareBenefits } from '../../../content/dayCare';
+import Icon from '../../ui/Icon.astro';
 import SectionHeading from '../../ui/SectionHeading.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 ---
 
 <EditorialSection tone="green">
   <div class="day-care-benefits">
-    <SectionHeading eyebrow="Vorteile für Gäste & Angehörige"
+    <SectionHeading eyebrow="Geborgenheit & Entlastung"
       >Ein gutes Gefühl – für die ganze Familie.</SectionHeading
     >
     <div class="day-care-benefits__grid">
@@ -16,7 +17,7 @@ import EditorialSection from '../shared/EditorialSection.astro';
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) => (
-                <li>{item}</li>
+                <li><Icon name="check" size={22} /> <span>{item}</span></li>
               ))}
             </ul>
           </div>
@@ -46,7 +47,19 @@ import EditorialSection from '../shared/EditorialSection.astro';
     display: grid;
     gap: var(--space-3);
     margin: 0;
-    padding-left: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .day-care-benefits__panel li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+  }
+
+  .day-care-benefits__panel li :global(svg) {
+    color: var(--color-primary);
   }
 
   @media (min-width: 48em) {
