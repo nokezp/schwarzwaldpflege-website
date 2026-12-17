@@ -12,7 +12,9 @@ import EditorialSection from '../shared/EditorialSection.astro';
           <div class="day-care-benefits__panel">
             <h3>{group.title}</h3>
             <ul>
-              {group.items.map((item) => <li>{item}</li>)}
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
             </ul>
           </div>
         ))

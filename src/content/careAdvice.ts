@@ -39,7 +39,8 @@ export const adviceSteps = [
 export const adviceQuestions = [
   {
     question: 'Können auch Angehörige Kontakt aufnehmen?',
-    answer: 'Gerne besprechen wir die persönliche Situation gemeinsam mit Ihnen und Ihren Angehörigen.',
+    answer:
+      'Gerne besprechen wir die persönliche Situation gemeinsam mit Ihnen und Ihren Angehörigen.',
   },
   {
     question: 'Wie kann ich ein erstes Gespräch vereinbaren?',

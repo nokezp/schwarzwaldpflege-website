@@ -32,7 +32,9 @@ const { title, eyebrow, description, items, tone, imagePlaceholder } = Astro.pro
       {
         items.map((item) => (
           <li>
-            <span class="feature-list__check" aria-hidden="true">✓</span>
+            <span class="feature-list__check" aria-hidden="true">
+              ✓
+            </span>
             <div>
               <h3>{item.title}</h3>
               {item.description && <p>{item.description}</p>}

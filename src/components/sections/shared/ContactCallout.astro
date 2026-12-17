@@ -31,7 +31,9 @@ const address = [street, locality].filter(Boolean).join(' · ');
       showDetails && (
         <div class="contact-callout__details">
           <h3>Kontakt</h3>
-          {contact.phone && <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>}
+          {contact.phone && (
+            <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
+          )}
           {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
           <p>
             {company.legalName ?? company.name}

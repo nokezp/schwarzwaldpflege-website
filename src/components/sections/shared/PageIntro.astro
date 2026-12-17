@@ -21,7 +21,10 @@ const { title, eyebrow, description, tone, breadcrumbs, imagePlaceholder, botani
   <div class="page-intro">
     <Breadcrumbs items={breadcrumbs} />
     <div
-      class:list={['page-intro__grid', { 'has-image': imagePlaceholder, 'has-botanical': botanical }]}
+      class:list={[
+        'page-intro__grid',
+        { 'has-image': imagePlaceholder, 'has-botanical': botanical },
+      ]}
     >
       <div class="page-intro__copy">
         <Eyebrow>{eyebrow}</Eyebrow>
@@ -42,8 +45,8 @@ const { title, eyebrow, description, tone, breadcrumbs, imagePlaceholder, botani
             stroke-width="1.5"
             aria-hidden="true"
           >
-            <path d="M120 226V55M120 173C68 171 38 135 45 97c45 5 75 37 75 76ZM120 138c49-2 77-37 72-76-45 8-72 38-72 76ZM120 98C88 94 71 67 79 37c30 11 41 35 41 61Z"></path>
-            <circle cx="120" cy="40" r="15"></circle>
+            <path d="M120 226V55M120 173C68 171 38 135 45 97c45 5 75 37 75 76ZM120 138c49-2 77-37 72-76-45 8-72 38-72 76ZM120 98C88 94 71 67 79 37c30 11 41 35 41 61Z" />
+            <circle cx="120" cy="40" r="15" />
           </svg>
         )
       }
