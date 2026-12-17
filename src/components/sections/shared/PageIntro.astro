@@ -12,9 +12,11 @@ interface Props {
   breadcrumbs: readonly { label: string; href?: string }[];
   imagePlaceholder?: string;
   botanical?: boolean;
+  flowerPath?: string;
+  largeFlower?: boolean;
 }
 
-const { title, eyebrow, description, tone, breadcrumbs, imagePlaceholder, botanical } = Astro.props;
+const { title, eyebrow, description, tone, breadcrumbs, imagePlaceholder, botanical, flowerPath, largeFlower = false } = Astro.props;
 ---
 
 <EditorialSection tone={tone} compact>
@@ -27,7 +29,20 @@ const { title, eyebrow, description, tone, breadcrumbs, imagePlaceholder, botani
       ]}
     >
       <div class="page-intro__copy">
-        <Eyebrow>{eyebrow}</Eyebrow>
+        {
+          flowerPath ? (
+            <div class:list={['page-intro__identity', { 'is-large': largeFlower }]}>
+              <span class="page-intro__flower">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={flowerPath} />
+                </svg>
+              </span>
+              <span>{eyebrow}</span>
+            </div>
+          ) : (
+            <Eyebrow>{eyebrow}</Eyebrow>
+          )
+        }
         <h1>{title}</h1>
         <p>{description}</p>
         <slot />
@@ -65,6 +80,37 @@ const { title, eyebrow, description, tone, breadcrumbs, imagePlaceholder, botani
   .page-intro__copy {
     align-content: center;
     max-width: 46rem;
+  }
+
+  .page-intro__identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-primary);
+    font-size: var(--text-label-lg);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-label-lg);
+  }
+
+  .page-intro__flower {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+  }
+
+  .page-intro__identity.is-large .page-intro__flower {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .page-intro__identity.is-large svg {
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
   .page-intro__copy h1 {

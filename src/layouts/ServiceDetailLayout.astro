@@ -17,13 +17,18 @@ interface Props {
 const { service, detail } = Astro.props;
 const breadcrumbs = [{ label: 'Leistungen', href: routes.services }, { label: service.title }];
 const features = detail.features.map((title) => ({ title }));
+const introduction = service.slug === 'ambulante-pflege'
+  ? 'Hilfe für mehr Alltagserleichterung: Seit über 30 Jahren sind wir für Ihre Liebsten im Raum Offenburg im Einsatz – einfühlsam und sicher.'
+  : service.description;
 ---
 
 <BaseLayout title={service.title} description={service.description}>
   <PageIntro
     title={service.title}
     eyebrow={`${service.flower} · ${service.meaning}`}
-    description={service.description}
+    description={introduction}
+    flowerPath={service.iconPath}
+    largeFlower
     tone={service.tint}
     {breadcrumbs}
   />
@@ -31,7 +36,7 @@ const features = detail.features.map((title) => ({ title }));
     title={detail.headline}
     eyebrow="Persönliche Betreuung"
     imagePlaceholder={service.title}
-    imageSide="right"
+    imageSide="left"
   >
     {detail.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
   </EditorialSplit>
@@ -40,6 +45,7 @@ const features = detail.features.map((title) => ({ title }));
     eyebrow="Unsere Unterstützung"
     items={features}
     tone="green"
+    plainItems
   />
   <ContactCallout
     title="Welche Unterstützung passt zu Ihnen?"

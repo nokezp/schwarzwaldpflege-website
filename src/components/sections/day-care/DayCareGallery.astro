@@ -7,7 +7,7 @@ import EditorialSection from '../shared/EditorialSection.astro';
 
 <EditorialSection>
   <div class="day-care-gallery">
-    <SectionHeading eyebrow="Impressionen">Einblicke in unser Erzählcafé.</SectionHeading>
+    <SectionHeading eyebrow="Atmosphäre & Stimmung">Einblicke in unser Erzählcafé.</SectionHeading>
     <p>Für die Designvorschau sind hier noch keine freigegebenen Fotos hinterlegt.</p>
     <div class="day-care-gallery__images">
       {dayCareGallery.map((placeholder) => <EditorialImage {placeholder} />)}
@@ -26,11 +26,21 @@ import EditorialSection from '../shared/EditorialSection.astro';
     color: var(--color-text-muted);
   }
 
-  @media (min-width: 64em) {
+  @media (min-width: 48em) {
     .day-care-gallery__images {
       grid-template-columns: 2fr 1fr 1fr;
-      align-items: start;
+      align-items: stretch;
       gap: var(--space-6);
+    }
+
+    .day-care-gallery__images > :global(figure) {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .day-care-gallery__images > :global(figure:first-child) {
+      aspect-ratio: 4 / 3;
     }
   }
 </style>
