@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation, design foundations and shared layout are merged (PRs #1–3). Step 04 implements the five homepage sections and static smoke tests. Visual approval, original PNG screenshots and approved authentic local photography remain outstanding. The preview is noindex, with planned links to pages implemented in later milestones.
+Foundation, design foundations, shared layout and homepage are merged (PRs #1–4). Step 05 introduces the services overview, four standard detail routes, dedicated care advice and day-care routes, and static tests. Visual approval, original PNG screenshots and approved authentic local photography remain outstanding. The preview is noindex; remaining routes are planned for later milestones.
 
 ## Definition of done
 

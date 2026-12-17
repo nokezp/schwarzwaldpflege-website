@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { serviceDetails } from '../../content/serviceDetails';
+import { services } from '../../content/services';
+import type { ServiceSummary } from '../../content/services';
+import type { ServiceDetail } from '../../content/serviceDetails';
+import ServiceDetailLayout from '../../layouts/ServiceDetailLayout.astro';
+
+export const getStaticPaths = (() => {
+  return serviceDetails.map((detail) => {
+    const service = services.find((item) => item.slug === detail.slug);
+
+    if (!service) {
+      throw new Error(`Missing service summary: ${detail.slug}`);
+    }
+
+    return { params: { slug: detail.slug }, props: { service, detail } };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  service: ServiceSummary;
+  detail: ServiceDetail;
+}
+
+const { service, detail } = Astro.props;
+---
+
+<ServiceDetailLayout {service} {detail} />

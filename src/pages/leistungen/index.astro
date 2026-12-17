@@ -1,0 +1,36 @@
+---
+import ServicesOverview from '../../components/sections/services/ServicesOverview.astro';
+import ContactActions from '../../components/sections/shared/ContactActions.astro';
+import EditorialSplit from '../../components/sections/shared/EditorialSplit.astro';
+import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import { routes } from '../../config/navigation';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Leistungen"
+  description="Pflege und Betreuung für Ihre persönliche Lebenssituation."
+>
+  <PageIntro
+    title="Für jede Lebenssituation die passende Unterstützung."
+    eyebrow="Unsere Leistungen"
+    description="Jeder Mensch ist einzigartig. Deshalb richten wir unsere Pflege und Betreuung nach Ihren persönlichen Bedürfnissen und Ihrer Lebenssituation."
+    tone="green"
+    breadcrumbs={[{ label: 'Leistungen' }]}
+    botanical
+  />
+  <ServicesOverview />
+  <EditorialSplit
+    title="Welche Unterstützung passt zu Ihnen?"
+    eyebrow="Persönliche Beratung"
+    imagePlaceholder="Beratungsteam"
+    tone="blue"
+    id="beratung"
+  >
+    <p>
+      Wir nehmen uns Zeit für Ihre Fragen und finden gemeinsam heraus, welche Pflege und Betreuung
+      zu Ihrer persönlichen Situation passt.
+    </p>
+    <ContactActions href={routes.careAdvice} />
+  </EditorialSplit>
+</BaseLayout>

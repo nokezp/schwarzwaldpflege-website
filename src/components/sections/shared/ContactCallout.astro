@@ -1,0 +1,89 @@
+---
+import { company } from '../../../config/company';
+import { contact } from '../../../config/contact';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import ContactActions from './ContactActions.astro';
+import EditorialSection from './EditorialSection.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  label?: string;
+  id?: string;
+  showDetails?: boolean;
+}
+
+const { title, description, label, id = 'beratung', showDetails = false } = Astro.props;
+const { street, postalCode, city } = company.address;
+const locality = [postalCode, city].filter(Boolean).join(' ');
+const address = [street, locality].filter(Boolean).join(' · ');
+---
+
+<EditorialSection tone="pink" {id}>
+  <div class:list={['contact-callout', { 'has-details': showDetails }]}>
+    <div class="contact-callout__copy">
+      <Eyebrow>Persönlicher Kontakt</Eyebrow>
+      <h2>{title}</h2>
+      <p>{description}</p>
+      <ContactActions {label} />
+    </div>
+    {
+      showDetails && (
+        <div class="contact-callout__details">
+          <h3>Kontakt</h3>
+          {contact.phone && (
+            <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
+          )}
+          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+          <p>
+            {company.legalName ?? company.name}
+            <br />
+            {address}
+          </p>
+        </div>
+      )
+    }
+  </div>
+</EditorialSection>
+
+<style>
+  .contact-callout,
+  .contact-callout__copy,
+  .contact-callout__details {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact-callout__copy {
+    align-content: start;
+  }
+
+  .contact-callout__copy p {
+    max-width: 65ch;
+  }
+
+  .contact-callout__details {
+    min-width: 0;
+    align-content: start;
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-callout__details a {
+    display: inline-flex;
+    min-height: var(--touch-target);
+    align-items: center;
+    font-weight: var(--weight-bold);
+  }
+
+  @media (min-width: 64em) {
+    .contact-callout.has-details {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: var(--space-12);
+    }
+  }
+</style>

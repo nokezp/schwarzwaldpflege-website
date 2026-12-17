@@ -1,0 +1,74 @@
+---
+import EditorialImage from '../../ui/EditorialImage.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import EditorialSection from './EditorialSection.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  imagePlaceholder: string;
+  tone?: 'warm' | 'green' | 'blue' | 'pink';
+  imageSide?: 'left' | 'right';
+  id?: string;
+}
+
+const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id } = Astro.props;
+---
+
+<EditorialSection {tone} {id}>
+  <div class:list={['editorial-split', `editorial-split--${imageSide}`]}>
+    <div class="editorial-split__heading">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h2>{title}</h2>
+    </div>
+    <div class="editorial-split__image">
+      <EditorialImage placeholder={imagePlaceholder} />
+    </div>
+    <div class="editorial-split__body">
+      <slot />
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .editorial-split,
+  .editorial-split__heading,
+  .editorial-split__body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  .editorial-split__heading h2 {
+    text-wrap: balance;
+  }
+
+  @media (min-width: 64em) {
+    .editorial-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: 'image heading' 'image body';
+      align-items: center;
+      column-gap: 4rem;
+      row-gap: var(--space-6);
+    }
+
+    .editorial-split--right {
+      grid-template-areas: 'heading image' 'body image';
+    }
+
+    .editorial-split__image {
+      grid-area: image;
+    }
+
+    .editorial-split__heading {
+      grid-area: heading;
+      align-self: end;
+    }
+
+    .editorial-split__body {
+      grid-area: body;
+      align-self: start;
+      justify-items: start;
+    }
+  }
+</style>

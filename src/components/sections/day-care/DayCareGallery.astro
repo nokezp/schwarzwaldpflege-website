@@ -1,0 +1,35 @@
+---
+import { dayCareGallery } from '../../../content/dayCare';
+import EditorialImage from '../../ui/EditorialImage.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+---
+
+<EditorialSection>
+  <div class="day-care-gallery">
+    <h2>Einblicke in unser Erzählcafé.</h2>
+    <p>Für die Designvorschau sind hier noch keine freigegebenen Fotos hinterlegt.</p>
+    <div class="day-care-gallery__images">
+      {dayCareGallery.map((placeholder) => <EditorialImage {placeholder} />)}
+    </div>
+  </div>
+</EditorialSection>
+
+<style>
+  .day-care-gallery,
+  .day-care-gallery__images {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .day-care-gallery p {
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64em) {
+    .day-care-gallery__images {
+      grid-template-columns: 2fr 1fr 1fr;
+      align-items: start;
+      gap: var(--space-6);
+    }
+  }
+</style>

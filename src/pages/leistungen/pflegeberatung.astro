@@ -1,0 +1,36 @@
+---
+import AdviceFaq from '../../components/sections/advice/AdviceFaq.astro';
+import AdviceSteps from '../../components/sections/advice/AdviceSteps.astro';
+import ContactCallout from '../../components/sections/shared/ContactCallout.astro';
+import FeatureList from '../../components/sections/shared/FeatureList.astro';
+import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import { routes } from '../../config/navigation';
+import { adviceTopics } from '../../content/careAdvice';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [{ label: 'Leistungen', href: routes.services }, { label: 'Pflegeberatung' }];
+---
+
+<BaseLayout
+  title="Pflegeberatung"
+  description="Orientierung und persönliche Beratung rund um Pflege."
+>
+  <PageIntro
+    title="Gemeinsam finden wir den richtigen Weg."
+    eyebrow="Pflegeberatung · Gänseblümchen"
+    description="Pflege wirft viele Fragen auf. Wir helfen Ihnen dabei, sich zu orientieren und die passende Unterstützung für Ihre persönliche Situation zu finden."
+    tone="pink"
+    {breadcrumbs}
+    imagePlaceholder="Persönliche Pflegeberatung"
+  />
+  <FeatureList title="Wir helfen Ihnen bei Ihren Fragen." items={adviceTopics} />
+  <AdviceSteps />
+  <AdviceFaq />
+  <ContactCallout
+    title="Sie müssen nicht alles allein wissen."
+    description="Wir nehmen uns Zeit für Ihre Fragen und unterstützen Sie bei den nächsten Schritten."
+    id="beratung-cta"
+    label="Beratung vereinbaren"
+    showDetails
+  />
+</BaseLayout>

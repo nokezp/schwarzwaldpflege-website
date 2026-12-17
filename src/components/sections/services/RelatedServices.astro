@@ -1,0 +1,68 @@
+---
+import { services } from '../../../content/services';
+import TextLink from '../../ui/TextLink.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+
+interface Props {
+  currentSlug: string;
+}
+
+const { currentSlug } = Astro.props;
+const related = services.filter((service) => service.slug !== currentSlug);
+---
+
+<EditorialSection compact>
+  <div class="related-services">
+    <h2>Weitere Leistungen im Überblick</h2>
+    <ul>
+      {
+        related.map((service) => (
+          <li>
+            <span>{service.flower}</span>
+            <TextLink href={service.href}>{service.title}</TextLink>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</EditorialSection>
+
+<style>
+  .related-services {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .related-services ul {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related-services li {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .related-services li > span {
+    color: var(--color-text-muted);
+    font-size: var(--text-label-sm);
+  }
+
+  @media (min-width: 48em) {
+    .related-services ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .related-services ul {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

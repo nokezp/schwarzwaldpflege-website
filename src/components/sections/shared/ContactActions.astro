@@ -1,0 +1,38 @@
+---
+import { contact } from '../../../config/contact';
+import { routes } from '../../../config/navigation';
+import Button from '../../ui/Button/Button.astro';
+
+interface Props {
+  label?: string;
+  href?: string;
+}
+
+const { label = 'Persönliche Beratung vereinbaren', href = `${routes.home}#kontakt` } = Astro.props;
+---
+
+<div class="contact-actions">
+  <Button {href}>{label}</Button>
+  {
+    contact.phone && (
+      <Button href={`tel:${contact.phone.international}`} variant="secondary">
+        Jetzt anrufen
+      </Button>
+    )
+  }
+</div>
+
+<style>
+  .contact-actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48em) {
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+  }
+</style>

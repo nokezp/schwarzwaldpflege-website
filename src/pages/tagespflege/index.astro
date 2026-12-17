@@ -1,0 +1,56 @@
+---
+import DayCareBenefits from '../../components/sections/day-care/DayCareBenefits.astro';
+import DayCareGallery from '../../components/sections/day-care/DayCareGallery.astro';
+import ContactActions from '../../components/sections/shared/ContactActions.astro';
+import ContactCallout from '../../components/sections/shared/ContactCallout.astro';
+import EditorialSplit from '../../components/sections/shared/EditorialSplit.astro';
+import FeatureList from '../../components/sections/shared/FeatureList.astro';
+import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import { dayCareActivities } from '../../content/dayCare';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Tagespflege-Erzählcafé"
+  description="Gemeinschaft und persönliche Betreuung im Erzählcafé."
+>
+  <PageIntro
+    title="Ein schöner Tag in guter Gesellschaft."
+    eyebrow="Tagespflege-Erzählcafé · Krokus"
+    description="Gemeinsam lachen, erzählen und den Alltag genießen. In unserem Erzählcafé erleben Sie Gemeinschaft, persönliche Betreuung und schöne Momente."
+    tone="pink"
+    breadcrumbs={[{ label: 'Tagespflege' }]}
+    imagePlaceholder="Tagespflege-Erzählcafé"
+  >
+    <ContactActions label="Erzählcafé kennenlernen" href="#kennenlernen" />
+  </PageIntro>
+  <EditorialSplit
+    title="Willkommen in unserem Erzählcafé."
+    imagePlaceholder="Wohnlicher Raum im Erzählcafé"
+    id="willkommen"
+  >
+    <p>
+      Unser Tagespflege-Erzählcafé bietet Betreuung außerhalb der eigenen Wohnung – so gemütlich und
+      vertraut wie ein gemeinsames Wohnzimmer.
+    </p>
+    <p>
+      Soziale Kontakte, Austausch und ein abwechslungsreicher Alltag stehen im Mittelpunkt. Ein Hol-
+      und Bring-Service unterstützt Sie auf dem Weg zu uns und wieder nach Hause.
+    </p>
+  </EditorialSplit>
+  <FeatureList
+    title="Gemeinsam den Tag genießen."
+    items={dayCareActivities}
+    imagePlaceholder="Gemeinsame Aktivitäten"
+    tone="blue"
+  />
+  <DayCareBenefits />
+  <DayCareGallery />
+  <ContactCallout
+    title="Lernen wir uns kennen."
+    description="Gerne zeigen wir Ihnen unser Erzählcafé persönlich und beantworten Ihre Fragen rund um Ablauf und Betreuung."
+    label="Kennenlerntermin vereinbaren"
+    id="kennenlernen"
+    showDetails
+  />
+</BaseLayout>
