@@ -32,3 +32,19 @@ Strict mode, noUncheckedIndexedAccess, noUnusedLocals and noUnusedParameters. Pr
 ## Quality gates
 
 Run yarn lint, yarn format:check, yarn typecheck and yarn build. Add focused colocated tests for new logic and browser/accessibility tests for cross-page behavior when implementation begins. Never weaken a quality gate to hide failures.
+
+## Control flow
+
+All control statements require braces and multiline bodies, including single-statement early returns and loops. Never write `if (a === 0) return;` or `for (const item of items) process(item);`.
+
+```ts
+if (a === 0) {
+  return;
+}
+
+for (const item of items) {
+  process(item);
+}
+```
+
+ESLint `curly: ['error', 'all']` enforces braces; Prettier handles multiline formatting.

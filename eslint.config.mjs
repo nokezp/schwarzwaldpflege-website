@@ -21,6 +21,8 @@ export default tseslint.config(
     files: ['**/*.{js,mjs,cjs,ts,astro}'],
     plugins: { '@stylistic': stylistic },
     rules: {
+      curly: ['error', 'all'],
+      'nonblock-statement-body-position': ['error', 'below'],
       '@stylistic/padding-line-between-statements': [
         'error',
         { blankLine: 'always', prev: 'function', next: '*' },

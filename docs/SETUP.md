@@ -1,9 +1,10 @@
 # Local setup
 
-Use Node 22 LTS (at least 22.12) and Corepack/Yarn.
+Use Node 26.15.0 LTS and Yarn 4.19.0. Node 26 does not bundle Corepack; install Corepack separately if unavailable.
 
 ```sh
 nvm use
+npm install --global corepack
 corepack enable
 yarn install
 yarn check

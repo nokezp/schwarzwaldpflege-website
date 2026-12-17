@@ -12,3 +12,7 @@ Read docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md and design/DESIGN.md before 
 - Never commit secrets, patient data or unlicensed imagery.
 - Run lint, format:check, typecheck and build before completion. Do not claim checks passed unless executed.
 - Foundation scope: no page implementation except a minimal build smoke placeholder.
+
+## Control flow
+
+Always use braces and multiline bodies for if/else, for, for-in, for-of, while and do-while statements, even for a single return, continue or break. No inline control-flow bodies. Separate functions and methods with blank lines. Pin Node.js to 26.15.0 and Yarn to 4.19.0; review security releases before upgrading.
