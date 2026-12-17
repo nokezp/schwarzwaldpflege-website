@@ -1,0 +1,111 @@
+---
+import { company } from '../../../config/company';
+import { contact } from '../../../config/contact';
+
+interface Props {
+  recruiting?: boolean;
+}
+
+const { recruiting = false } = Astro.props;
+const email = recruiting ? (contact.careersEmail ?? contact.email) : contact.email;
+const { street, postalCode, city } = company.address;
+const locality = [postalCode, city].filter(Boolean).join(' ');
+const address = [street, locality].filter(Boolean).join(' · ');
+---
+
+<dl class="contact-details-card">
+  {
+    recruiting && company.legal.representative && (
+      <div>
+        <dt>Ansprechpartner</dt>
+        <dd class="contact-details-card__name">{company.legal.representative}</dd>
+      </div>
+    )
+  }
+  {
+    email && (
+      <div>
+        <dt>E-Mail</dt>
+        <dd>
+          <a href={`mailto:${email}`}>{email}</a>
+        </dd>
+      </div>
+    )
+  }
+  <div>
+    <dt>{recruiting ? 'Standort' : 'Adresse'}</dt>
+    <dd>
+      {company.legalName ?? company.name}
+      <br />
+      {address}
+    </dd>
+  </div>
+</dl>
+
+<style>
+  .contact-details-card {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    margin: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-details-card > div {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .contact-details-card > div:first-child {
+    padding-top: 0;
+  }
+
+  .contact-details-card > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-label-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-label-sm);
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    min-height: var(--touch-target);
+    align-items: center;
+    color: var(--color-text);
+    font-weight: var(--weight-bold);
+  }
+
+  a:hover {
+    color: var(--color-primary);
+  }
+
+  .contact-details-card__name {
+    font-weight: var(--weight-bold);
+  }
+
+  @media (min-width: 64em) and (hover: hover) and (pointer: fine) {
+    .contact-details-card {
+      padding: var(--space-6) var(--space-8);
+    }
+
+    a {
+      min-height: 0;
+    }
+  }
+</style>

@@ -1,9 +1,7 @@
 ---
-import { company } from '../../../config/company';
-import { contact } from '../../../config/contact';
 import Eyebrow from '../../ui/Eyebrow.astro';
-import Icon from '../../ui/Icon.astro';
-import CompanyAddress from '../../shared/CompanyAddress.astro';
+import ContactDetailsCard from '../shared/ContactDetailsCard.astro';
+import ContactPhone from '../shared/ContactPhone.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
 import ApplicationActions from './ApplicationActions.astro';
 
@@ -12,7 +10,6 @@ interface Props {
 }
 
 const { subject } = Astro.props;
-const email = contact.careersEmail ?? contact.email;
 ---
 
 <EditorialSection tone="pink" id="bewerbung">
@@ -21,79 +18,20 @@ const email = contact.careersEmail ?? contact.email;
       <Eyebrow>Unkompliziert kennenlernen</Eyebrow>
       <h2>Lernen wir uns kennen.</h2>
       <p>Kein Bewerbungsportal – melde dich einfach direkt bei uns.</p>
-      {
-        contact.phone && (
-          <a class="application-contact__phone" href={`tel:${contact.phone.international}`}>
-            <Icon name="phone" size={28} /> {contact.phone.display}
-          </a>
-        )
-      }
+      <ContactPhone />
       <ApplicationActions {subject} showPhone={false} />
     </div>
-    <div class="application-contact__details">
-      {
-        company.legal.representative && (
-          <div>
-            <>
-              <Eyebrow>Ansprechpartner</Eyebrow>
-              <p>{company.legal.representative}</p>
-            </>
-          </div>
-        )
-      }
-      {
-        email && (
-          <div>
-            <>
-              <Eyebrow>E-Mail</Eyebrow>
-              <a href={`mailto:${email}`}>{email}</a>
-            </>
-          </div>
-        )
-      }
-      <div><Eyebrow>Standort</Eyebrow><CompanyAddress /></div>
-    </div>
+    <ContactDetailsCard recruiting />
   </div>
 </EditorialSection>
 
 <style>
   .application-contact,
-  .application-contact__intro,
-  .application-contact__details {
+  .application-contact__intro {
     display: grid;
+    min-width: 0;
     align-content: start;
     gap: var(--space-5);
-  }
-
-  .application-contact__details {
-    min-width: 0;
-    padding: var(--space-6);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-lg);
-    background: var(--color-background);
-    overflow-wrap: anywhere;
-  }
-
-  .application-contact__details a {
-    display: inline-flex;
-    min-height: var(--touch-target);
-    align-items: center;
-    font-weight: var(--weight-bold);
-  }
-
-  .application-contact__phone {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: var(--touch-target);
-    font-family: var(--font-display);
-    font-size: var(--text-headline-md);
-    font-weight: var(--weight-display);
-    text-decoration: none;
-  }
-
-  .application-contact__phone:hover {
-    text-decoration: underline;
   }
 
   @media (min-width: 64em) {

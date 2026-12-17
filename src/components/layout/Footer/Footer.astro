@@ -3,12 +3,13 @@ import './Footer.css';
 
 import { company } from '../../../config/company';
 import { contact } from '../../../config/contact';
-import { legalNavigation, navigation } from '../../../config/navigation';
+import { legalNavigation, navigation, routes } from '../../../config/navigation';
 import BrandLogo from '../BrandLogo.astro';
 
 const { street, postalCode, city } = company.address;
 const locality = [postalCode, city].filter(Boolean).join(' ');
 const address = [street, locality].filter(Boolean).join(' · ');
+const footerNavigation = navigation.filter((item) => item.href !== routes.careers);
 ---
 
 <footer class="site-footer">
@@ -35,7 +36,7 @@ const address = [street, locality].filter(Boolean).join(' · ');
 
       <nav class="site-footer__navigation" aria-label="Footer-Navigation">
         <h2 class="site-footer__label">Navigation</h2>
-        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+        {footerNavigation.map((item) => <a href={item.href}>{item.label}</a>)}
       </nav>
     </div>
 

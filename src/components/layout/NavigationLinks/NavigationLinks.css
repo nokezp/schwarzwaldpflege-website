@@ -7,7 +7,7 @@
 
 .navigation-links--desktop {
   align-items: center;
-  gap: var(--space-4);
+  gap: clamp(1rem, calc(7.5vw - 5rem), 1.75rem);
 }
 
 .navigation-links--mobile {

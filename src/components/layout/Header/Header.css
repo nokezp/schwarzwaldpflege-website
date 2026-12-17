@@ -44,7 +44,7 @@
 /* The complete desktop navigation needs more room than a standard 1024px grid. */
 @media (min-width: 80em) {
   .site-header__inner {
-    gap: var(--space-4);
+    gap: clamp(1rem, 1.67vw, 1.5rem);
     padding-block: 0.875rem;
   }
 
@@ -61,7 +61,7 @@
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: var(--space-3);
+    gap: clamp(0.75rem, 1.39vw, 1.25rem);
   }
 
   .site-header__mobile-actions {

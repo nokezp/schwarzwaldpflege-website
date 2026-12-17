@@ -1,47 +1,52 @@
 ---
-import { company } from '../../../config/company';
-import { contact } from '../../../config/contact';
 import Eyebrow from '../../ui/Eyebrow.astro';
 import ContactActions from './ContactActions.astro';
+import ContactDetailsCard from './ContactDetailsCard.astro';
+import ContactPhone from './ContactPhone.astro';
 import EditorialSection from './EditorialSection.astro';
 
 interface Props {
   title: string;
   description: string;
   label?: string;
+  eyebrow?: string;
   id?: string;
   showDetails?: boolean;
+  showPhoneButton?: boolean;
 }
 
-const { title, description, label, id = 'beratung', showDetails = false } = Astro.props;
-const { street, postalCode, city } = company.address;
-const locality = [postalCode, city].filter(Boolean).join(' ');
-const address = [street, locality].filter(Boolean).join(' · ');
+const {
+  title,
+  description,
+  label,
+  eyebrow = 'Persönliche Beratung',
+  id = 'beratung',
+  showDetails = false,
+  showPhoneButton = true,
+} = Astro.props;
 ---
 
 <EditorialSection tone="pink" {id}>
   <div class:list={['contact-callout', { 'has-details': showDetails }]}>
     <div class="contact-callout__copy">
-      <Eyebrow>Persönlicher Kontakt</Eyebrow>
+      <Eyebrow>{eyebrow}</Eyebrow>
       <h2>{title}</h2>
       <p>{description}</p>
-    </div>
-    <div class="contact-callout__actions">
-      <ContactActions {label} />
+      {
+        showDetails && (
+          <>
+            <ContactPhone />
+            <ContactActions {label} showPhone={showPhoneButton} />
+          </>
+        )
+      }
     </div>
     {
-      showDetails && (
-        <div class="contact-callout__details">
-          <h3>Kontakt</h3>
-          {contact.phone && (
-            <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
-          )}
-          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
-          <p>
-            {company.legalName ?? company.name}
-            <br />
-            {address}
-          </p>
+      showDetails ? (
+        <ContactDetailsCard />
+      ) : (
+        <div class="contact-callout__actions">
+          <ContactActions {label} phoneNumber />
         </div>
       )
     }
@@ -50,39 +55,15 @@ const address = [street, locality].filter(Boolean).join(' · ');
 
 <style>
   .contact-callout,
-  .contact-callout__copy,
-  .contact-callout__details {
-    display: grid;
-    gap: var(--space-5);
-  }
-
   .contact-callout__copy {
-    align-content: start;
-  }
-
-  .contact-callout__actions {
+    display: grid;
     min-width: 0;
+    align-content: start;
+    gap: var(--space-5);
   }
 
   .contact-callout__copy p {
     max-width: 65ch;
-  }
-
-  .contact-callout__details {
-    min-width: 0;
-    align-content: start;
-    padding: var(--space-6);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-lg);
-    background: var(--color-background);
-    overflow-wrap: anywhere;
-  }
-
-  .contact-callout__details a {
-    display: inline-flex;
-    min-height: var(--touch-target);
-    align-items: center;
-    font-weight: var(--weight-bold);
   }
 
   @media (min-width: 64em) {
@@ -94,24 +75,8 @@ const address = [street, locality].filter(Boolean).join(' · ');
 
     .contact-callout.has-details {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      grid-template-areas: 'copy details' 'actions details';
-      align-items: start;
-      column-gap: var(--space-12);
-      row-gap: var(--space-5);
-    }
-
-    .has-details .contact-callout__copy {
-      grid-area: copy;
-      align-self: end;
-    }
-
-    .has-details .contact-callout__actions {
-      grid-area: actions;
-    }
-
-    .has-details .contact-callout__details {
-      grid-area: details;
-      align-self: center;
+      align-items: center;
+      gap: var(--space-12);
     }
   }
 </style>

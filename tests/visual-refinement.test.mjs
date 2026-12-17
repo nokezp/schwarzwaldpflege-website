@@ -2,15 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-import { resolveButtonIcon } from '../src/components/ui/icons.ts';
+test('button icons are opt-in and match the rendered call actions', async () => {
+  const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const buttons = [...home.matchAll(/<a\b[^>]*class="button\b[^>]*>([\s\S]*?)<\/a>/g)];
+  const consultation = buttons.filter((match) => match[1].includes('Beratung vereinbaren'));
+  const phone = buttons.find((match) => match[1].includes('Jetzt anrufen'));
 
-test('button icons reflect link intent', () => {
-  assert.equal(resolveButtonIcon('tel:+49123'), 'phone');
-  assert.equal(resolveButtonIcon('mailto:example@example.com'), 'mail');
-  assert.equal(resolveButtonIcon('https://www.openstreetmap.org/search?query=Offenburg'), 'pin');
-  assert.equal(resolveButtonIcon('/'), 'home');
-  assert.equal(resolveButtonIcon('/leistungen/'), 'arrow');
-  assert.equal(resolveButtonIcon(), undefined);
+  assert.ok(consultation.length > 0);
+  assert.ok(consultation.every((match) => !match[1].includes('<svg')));
+  assert.ok(phone?.[1].includes('<svg'));
 });
 
 test('editorial labels and career listing metadata are rendered', async () => {

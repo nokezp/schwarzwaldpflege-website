@@ -39,7 +39,7 @@ const applicationHref = email ? `mailto:${email}?subject=Initiativbewerbung` : '
               <p>{job.description}</p>
             </div>
             <div class="job-listings__action">
-              <Button href={jobPath(job.slug)} variant="secondary">
+              <Button href={jobPath(job.slug)} variant="secondary" icon="arrow">
                 Stelle ansehen
               </Button>
             </div>
@@ -53,7 +53,7 @@ const applicationHref = email ? `mailto:${email}?subject=Initiativbewerbung` : '
         <p>Schreib uns gerne initiativ. Wir freuen uns darauf, dich kennenzulernen.</p>
       </div>
       <div class="job-listings__action">
-        <Button href={applicationHref} icon="mail">Initiativ bewerben</Button>
+        <Button href={applicationHref}>Initiativ bewerben</Button>
       </div>
     </div>
   </div>

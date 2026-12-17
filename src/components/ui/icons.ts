@@ -27,27 +27,3 @@ export const iconPaths = {
 } as const;
 
 export type IconName = keyof typeof iconPaths;
-
-export function resolveButtonIcon(href?: string): IconName | undefined {
-  if (!href) {
-    return undefined;
-  }
-
-  if (href.startsWith('tel:')) {
-    return 'phone';
-  }
-
-  if (href.startsWith('mailto:')) {
-    return 'mail';
-  }
-
-  if (href.startsWith('https://www.openstreetmap.org/')) {
-    return 'pin';
-  }
-
-  if (href === '/') {
-    return 'home';
-  }
-
-  return 'arrow';
-}

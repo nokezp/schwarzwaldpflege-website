@@ -112,13 +112,29 @@ const { service, variant = 'compact' } = Astro.props;
     }
 
     .service-row--editorial {
-      grid-template-columns: 4rem minmax(0, 1fr) auto;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       padding-block: var(--space-8);
     }
 
     .service-row--editorial .service-row__icon {
+      grid-column: 1 / 3;
       width: 4rem;
       height: 4rem;
+    }
+
+    .service-row--editorial .service-row__icon svg {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    .service-row--editorial .service-row__title,
+    .service-row--editorial p {
+      grid-column: 3 / 10;
+    }
+
+    .service-row--editorial .service-row__link {
+      grid-column: 10 / -1;
+      justify-self: end;
     }
 
     .service-row--compact .service-row__title {

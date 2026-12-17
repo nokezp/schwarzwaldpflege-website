@@ -1,0 +1,34 @@
+---
+import { contact } from '../../../config/contact';
+import Icon from '../../ui/Icon.astro';
+---
+
+{
+  contact.phone && (
+    <a class="contact-phone" href={`tel:${contact.phone.international}`}>
+      <Icon name="phone" size={26} />
+      {contact.phone.display}
+    </a>
+  )
+}
+
+<style>
+  .contact-phone {
+    display: inline-flex;
+    width: fit-content;
+    min-height: var(--touch-target);
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: var(--text-headline-md);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-headline-md);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+
+  .contact-phone:hover {
+    text-decoration: underline;
+  }
+</style>

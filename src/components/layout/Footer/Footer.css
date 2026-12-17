@@ -97,15 +97,32 @@
   }
 
   .site-footer__columns {
-    grid-template-columns: 5fr 4fr 3fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 2.5rem;
+  }
+
+  .site-footer__brand {
+    grid-column: span 5;
+  }
+
+  .site-footer__contact {
+    grid-column: span 4;
+  }
+
+  .site-footer__navigation {
+    grid-column: span 3;
   }
 
   .site-footer__bottom {
     padding-top: var(--space-8);
   }
 
+  .site-footer__legal {
+    gap: var(--space-8);
+  }
+
   .site-footer a {
-    min-height: 1.75rem;
+    min-height: 0;
+    line-height: var(--leading-body);
   }
 }
