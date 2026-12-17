@@ -15,7 +15,10 @@ const applicationHref = email ? `mailto:${email}?subject=Initiativbewerbung` : '
   <div class="job-listings">
     <div class="job-listings__intro">
       <SectionHeading eyebrow="Stellenangebote (m/w/d)">Finde deinen Platz bei uns.</SectionHeading>
-      <p>Wir freuen uns über Verstärkung in unserem Team. Frag gerne nach, welche Stellen aktuell verfügbar sind.</p>
+      <p>
+        Wir freuen uns über Verstärkung in unserem Team. Frag gerne nach, welche Stellen aktuell
+        verfügbar sind.
+      </p>
     </div>
     <ul class="job-listings__list">
       {
@@ -23,14 +26,22 @@ const applicationHref = email ? `mailto:${email}?subject=Initiativbewerbung` : '
           <li>
             <div class="job-listings__description">
               <div class="job-listings__meta">
-                <span><Icon name="pin" size={18} /> {company.address.city}</span>
-                {job.workScope && <span><Icon name="clock" size={18} /> {job.workScope}</span>}
+                <span>
+                  <Icon name="pin" size={18} /> {company.address.city}
+                </span>
+                {job.workScope && (
+                  <span>
+                    <Icon name="clock" size={18} /> {job.workScope}
+                  </span>
+                )}
               </div>
               <h3>{job.title}</h3>
               <p>{job.description}</p>
             </div>
             <div class="job-listings__action">
-              <Button href={jobPath(job.slug)} variant="secondary">Stelle ansehen</Button>
+              <Button href={jobPath(job.slug)} variant="secondary">
+                Stelle ansehen
+              </Button>
             </div>
           </li>
         ))
