@@ -14,11 +14,27 @@ interface Props {
   imageFirstOnMobile?: boolean;
 }
 
-const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id, imageWidth = 'half', imageFirstOnMobile = false } = Astro.props;
+const {
+  title,
+  eyebrow,
+  imagePlaceholder,
+  tone,
+  imageSide = 'left',
+  id,
+  imageWidth = 'half',
+  imageFirstOnMobile = false,
+} = Astro.props;
 ---
 
 <EditorialSection {tone} {id}>
-  <div class:list={['editorial-split', `editorial-split--${imageSide}`, `editorial-split--${imageWidth}`, { 'image-first-mobile': imageFirstOnMobile }]}>
+  <div
+    class:list={[
+      'editorial-split',
+      `editorial-split--${imageSide}`,
+      `editorial-split--${imageWidth}`,
+      { 'image-first-mobile': imageFirstOnMobile },
+    ]}
+  >
     <div class="editorial-split__heading">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2>{title}</h2>

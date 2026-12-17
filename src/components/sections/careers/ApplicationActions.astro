@@ -8,7 +8,11 @@ interface Props {
   showPhone?: boolean;
 }
 
-const { label = 'Jetzt bewerben', subject = 'Interesse an einer Mitarbeit', showPhone = true } = Astro.props;
+const {
+  label = 'Jetzt bewerben',
+  subject = 'Interesse an einer Mitarbeit',
+  showPhone = true,
+} = Astro.props;
 const email = contact.careersEmail ?? contact.email;
 const emailHref = email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : null;
 ---

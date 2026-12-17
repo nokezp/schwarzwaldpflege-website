@@ -17,7 +17,9 @@ import EditorialSection from '../shared/EditorialSection.astro';
             <h3>{group.title}</h3>
             <ul>
               {group.items.map((item) => (
-                <li><Icon name="check" size={22} /> <span>{item}</span></li>
+                <li>
+                  <Icon name="check" size={22} /> <span>{item}</span>
+                </li>
               ))}
             </ul>
           </div>

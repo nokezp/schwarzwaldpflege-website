@@ -19,10 +19,13 @@ const weekdays = {
 
 const first = openingHours[0];
 const last = openingHours.at(-1);
-const sameHours = first && openingHours.every((period) => period.opens === first.opens && period.closes === first.closes);
-const officeHours = first && last && sameHours
-  ? `${weekdays[first.day]} – ${weekdays[last.day]}: ${first.opens} – ${first.closes} Uhr`
-  : null;
+const sameHours =
+  first &&
+  openingHours.every((period) => period.opens === first.opens && period.closes === first.closes);
+const officeHours =
+  first && last && sameHours
+    ? `${weekdays[first.day]} – ${weekdays[last.day]}: ${first.opens} – ${first.closes} Uhr`
+    : null;
 
 const { street, postalCode, city } = company.address;
 const address = [street, postalCode, city, 'Deutschland'].filter(Boolean).join(', ');
@@ -48,9 +51,13 @@ const directions = `https://www.openstreetmap.org/search?query=${encodeURICompon
           <div class="contact-channels__row">
             <div class="contact-channels__copy">
               <Eyebrow>E-Mail-Adresse</Eyebrow>
-              <a class="contact-channels__email" href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a class="contact-channels__email" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
             </div>
-            <Button href={`mailto:${contact.email}`} variant="secondary">E-Mail schreiben</Button>
+            <Button href={`mailto:${contact.email}`} variant="secondary">
+              E-Mail schreiben
+            </Button>
           </div>
         )
       }
@@ -65,12 +72,16 @@ const directions = `https://www.openstreetmap.org/search?query=${encodeURICompon
         <div class="contact-channels__copy">
           <Eyebrow>Erreichbarkeit im Büro</Eyebrow>
           {
-            officeHours ? <p>{officeHours}</p> : (
+            officeHours ? (
+              <p>{officeHours}</p>
+            ) : (
               <dl>
                 {openingHours.map((period) => (
                   <div>
                     <dt>{weekdays[period.day]}</dt>
-                    <dd>{period.opens} – {period.closes} Uhr</dd>
+                    <dd>
+                      {period.opens} – {period.closes} Uhr
+                    </dd>
                   </div>
                 ))}
               </dl>

@@ -17,9 +17,10 @@ interface Props {
 const { service, detail } = Astro.props;
 const breadcrumbs = [{ label: 'Leistungen', href: routes.services }, { label: service.title }];
 const features = detail.features.map((title) => ({ title }));
-const introduction = service.slug === 'ambulante-pflege'
-  ? 'Hilfe für mehr Alltagserleichterung: Seit über 30 Jahren sind wir für Ihre Liebsten im Raum Offenburg im Einsatz – einfühlsam und sicher.'
-  : service.description;
+const introduction =
+  service.slug === 'ambulante-pflege'
+    ? 'Hilfe für mehr Alltagserleichterung: Seit über 30 Jahren sind wir für Ihre Liebsten im Raum Offenburg im Einsatz – einfühlsam und sicher.'
+    : service.description;
 ---
 
 <BaseLayout title={service.title} description={service.description}>

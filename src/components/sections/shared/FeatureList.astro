@@ -22,7 +22,16 @@ interface Props {
   hideIcons?: boolean;
 }
 
-const { title, eyebrow, description, items, tone, imagePlaceholder, plainItems = false, hideIcons = false } = Astro.props;
+const {
+  title,
+  eyebrow,
+  description,
+  items,
+  tone,
+  imagePlaceholder,
+  plainItems = false,
+  hideIcons = false,
+} = Astro.props;
 ---
 
 <EditorialSection {tone}>
@@ -33,7 +42,9 @@ const { title, eyebrow, description, items, tone, imagePlaceholder, plainItems =
       {description && <p>{description}</p>}
       {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} />}
     </div>
-    <ul class:list={['feature-list__items', { 'plain-items': plainItems, 'hide-icons': hideIcons }]}>
+    <ul
+      class:list={['feature-list__items', { 'plain-items': plainItems, 'hide-icons': hideIcons }]}
+    >
       {
         items.map((item) => (
           <li>

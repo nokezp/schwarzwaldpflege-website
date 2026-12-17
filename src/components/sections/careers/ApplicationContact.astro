@@ -21,12 +21,36 @@ const email = contact.careersEmail ?? contact.email;
       <Eyebrow>Unkompliziert kennenlernen</Eyebrow>
       <h2>Lernen wir uns kennen.</h2>
       <p>Kein Bewerbungsportal – melde dich einfach direkt bei uns.</p>
-      {contact.phone && <a class="application-contact__phone" href={`tel:${contact.phone.international}`}><Icon name="phone" size={28} /> {contact.phone.display}</a>}
+      {
+        contact.phone && (
+          <a class="application-contact__phone" href={`tel:${contact.phone.international}`}>
+            <Icon name="phone" size={28} /> {contact.phone.display}
+          </a>
+        )
+      }
       <ApplicationActions {subject} showPhone={false} />
     </div>
     <div class="application-contact__details">
-      {company.legal.representative && <div><Eyebrow>Ansprechpartner</Eyebrow><p>{company.legal.representative}</p></div>}
-      {email && <div><Eyebrow>E-Mail</Eyebrow><a href={`mailto:${email}`}>{email}</a></div>}
+      {
+        company.legal.representative && (
+          <div>
+            <>
+              <Eyebrow>Ansprechpartner</Eyebrow>
+              <p>{company.legal.representative}</p>
+            </>
+          </div>
+        )
+      }
+      {
+        email && (
+          <div>
+            <>
+              <Eyebrow>E-Mail</Eyebrow>
+              <a href={`mailto:${email}`}>{email}</a>
+            </>
+          </div>
+        )
+      }
       <div><Eyebrow>Standort</Eyebrow><CompanyAddress /></div>
     </div>
   </div>
