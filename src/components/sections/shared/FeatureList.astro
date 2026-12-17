@@ -1,11 +1,14 @@
 ---
 import EditorialImage from '../../ui/EditorialImage.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
+import Icon from '../../ui/Icon.astro';
+import type { IconName } from '../../ui/icons';
 import EditorialSection from './EditorialSection.astro';
 
 interface Feature {
   readonly title: string;
   readonly description?: string;
+  readonly icon?: IconName;
 }
 
 interface Props {
@@ -15,9 +18,20 @@ interface Props {
   items: readonly Feature[];
   tone?: 'warm' | 'green' | 'blue' | 'pink';
   imagePlaceholder?: string;
+  plainItems?: boolean;
+  hideIcons?: boolean;
 }
 
-const { title, eyebrow, description, items, tone, imagePlaceholder } = Astro.props;
+const {
+  title,
+  eyebrow,
+  description,
+  items,
+  tone,
+  imagePlaceholder,
+  plainItems = false,
+  hideIcons = false,
+} = Astro.props;
 ---
 
 <EditorialSection {tone}>
@@ -28,15 +42,19 @@ const { title, eyebrow, description, items, tone, imagePlaceholder } = Astro.pro
       {description && <p>{description}</p>}
       {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} />}
     </div>
-    <ul class="feature-list__items">
+    <ul
+      class:list={['feature-list__items', { 'plain-items': plainItems, 'hide-icons': hideIcons }]}
+    >
       {
         items.map((item) => (
           <li>
-            <span class="feature-list__check" aria-hidden="true">
-              ✓
-            </span>
+            {!hideIcons && (
+              <span class="feature-list__check">
+                <Icon name={item.icon ?? 'check'} size={24} />
+              </span>
+            )}
             <div>
-              <h3>{item.title}</h3>
+              {plainItems ? <p>{item.title}</p> : <h3>{item.title}</h3>}
               {item.description && <p>{item.description}</p>}
             </div>
           </li>
@@ -69,6 +87,10 @@ const { title, eyebrow, description, items, tone, imagePlaceholder } = Astro.pro
     border-bottom: 1px solid var(--color-border);
   }
 
+  .feature-list__items.hide-icons li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .feature-list__items h3 {
     font-family: var(--font-body);
     font-size: var(--text-title-lg);
@@ -81,9 +103,18 @@ const { title, eyebrow, description, items, tone, imagePlaceholder } = Astro.pro
     color: var(--color-text-muted);
   }
 
+  .feature-list__items.plain-items p {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+  }
+
   .feature-list__check {
     color: var(--color-primary);
-    font-weight: var(--weight-bold);
+    display: flex;
+    align-items: flex-start;
+    padding-top: var(--space-1);
   }
 
   @media (min-width: 64em) {

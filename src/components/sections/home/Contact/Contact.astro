@@ -6,6 +6,7 @@ import { contact } from '../../../../config/contact';
 import Container from '../../../layout/Container.astro';
 import Button from '../../../ui/Button/Button.astro';
 import Eyebrow from '../../../ui/Eyebrow.astro';
+import Icon from '../../../ui/Icon.astro';
 
 const { street, postalCode, city } = company.address;
 const locality = [postalCode, city].filter(Boolean).join(' ');
@@ -22,6 +23,7 @@ const address = [street, locality].filter(Boolean).join(' · ');
         {
           contact.phone && (
             <a class="home-contact__phone" href={`tel:${contact.phone.international}`}>
+              <Icon name="phone" size={28} />
               {contact.phone.display}
             </a>
           )

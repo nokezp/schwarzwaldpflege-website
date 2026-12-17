@@ -19,6 +19,7 @@
   min-height: var(--button-height);
   align-items: center;
   justify-content: center;
+  gap: var(--space-3);
   border-radius: var(--radius-full);
   color: var(--color-on-primary);
   background: var(--color-primary);
@@ -69,11 +70,31 @@
   overflow-wrap: anywhere;
 }
 
+.home-contact__details > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
 .home-contact__details a {
   display: inline-flex;
   min-height: var(--touch-target);
   align-items: center;
   font-weight: var(--weight-bold);
+}
+
+.home-contact__details a[href^='tel:'] {
+  font-size: var(--text-title-lg);
+  text-decoration: none;
+}
+
+.home-contact__details a[href^='mailto:'] {
+  color: var(--color-text);
+  font-size: var(--text-title-md);
+}
+
+.home-contact__details a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 @media (min-width: 64em) {
@@ -84,6 +105,7 @@
 
   .home-contact__intro {
     justify-items: start;
+    gap: var(--space-6);
   }
 
   .home-contact__intro > p:not(:first-child) {
@@ -107,5 +129,9 @@
 
   .home-contact__details {
     padding: 2.5rem;
+  }
+
+  .home-contact__details a {
+    min-height: 1.75rem;
   }
 }

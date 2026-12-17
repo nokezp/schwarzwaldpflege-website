@@ -55,6 +55,12 @@ const breadcrumbs = [{ label: 'Startseite', href: routes.home }, ...items];
     align-items: center;
   }
 
+  @media (min-width: 64em) and (hover: hover) and (pointer: fine) {
+    .breadcrumbs a {
+      min-height: 1.75rem;
+    }
+  }
+
   .breadcrumbs [aria-current='page'] {
     font-weight: var(--weight-bold);
   }

@@ -5,9 +5,14 @@ import Button from '../../ui/Button/Button.astro';
 interface Props {
   label?: string;
   subject?: string;
+  showPhone?: boolean;
 }
 
-const { label = 'Jetzt bewerben', subject = 'Interesse an einer Mitarbeit' } = Astro.props;
+const {
+  label = 'Jetzt bewerben',
+  subject = 'Interesse an einer Mitarbeit',
+  showPhone = true,
+} = Astro.props;
 const email = contact.careersEmail ?? contact.email;
 const emailHref = email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : null;
 ---
@@ -15,7 +20,7 @@ const emailHref = email ? `mailto:${email}?subject=${encodeURIComponent(subject)
 <div class="application-actions">
   {emailHref && <Button href={emailHref}>{label}</Button>}
   {
-    contact.phone && (
+    showPhone && contact.phone && (
       <Button href={`tel:${contact.phone.international}`} variant="secondary">
         Jetzt anrufen
       </Button>

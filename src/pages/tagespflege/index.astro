@@ -6,6 +6,7 @@ import ContactCallout from '../../components/sections/shared/ContactCallout.astr
 import EditorialSplit from '../../components/sections/shared/EditorialSplit.astro';
 import FeatureList from '../../components/sections/shared/FeatureList.astro';
 import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import { company } from '../../config/company';
 import { dayCareActivities } from '../../content/dayCare';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
@@ -16,7 +17,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
   <PageIntro
     title="Ein schöner Tag in guter Gesellschaft."
-    eyebrow="Tagespflege-Erzählcafé · Krokus"
+    eyebrow={`Krokus · Lebensfreude & Heiterkeit · Seit ${company.dayCareSince}`}
+    flowerPath="M12 14v7M12 14c-3.5-1-5-4.5-3.5-8.5C10 7 11 9 12 11c1-2 2-4 3.5-5.5C17 9.5 15.5 13 12 14Z"
     description="Gemeinsam lachen, erzählen und den Alltag genießen. In unserem Erzählcafé erleben Sie Gemeinschaft, persönliche Betreuung und schöne Momente."
     tone="pink"
     breadcrumbs={[{ label: 'Tagespflege' }]}
@@ -26,7 +28,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </PageIntro>
   <EditorialSplit
     title="Willkommen in unserem Erzählcafé."
-    eyebrow="Unser Erzählcafé"
+    eyebrow={`Tagespflege seit ${company.dayCareSince}`}
     imagePlaceholder="Wohnlicher Raum im Erzählcafé"
     id="willkommen"
   >
@@ -41,7 +43,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </EditorialSplit>
   <FeatureList
     title="Gemeinsam den Tag genießen."
-    eyebrow="Ein Tag bei uns"
+    eyebrow="Alltag im Erzählcafé"
     items={dayCareActivities}
     imagePlaceholder="Gemeinsame Aktivitäten"
     tone="blue"

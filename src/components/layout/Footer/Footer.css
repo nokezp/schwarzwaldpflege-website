@@ -62,10 +62,12 @@
   align-items: center;
   color: var(--color-on-primary);
   overflow-wrap: anywhere;
+  text-decoration: none;
 }
 
 .site-footer a:hover {
   color: var(--color-secondary);
+  text-decoration: underline;
 }
 
 .site-footer a:focus-visible {
@@ -88,7 +90,7 @@
   gap: var(--space-6);
 }
 
-@media (min-width: 64em) {
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
   .site-footer__inner {
     gap: 2.5rem;
     padding-block: 3.5rem;
@@ -101,5 +103,9 @@
 
   .site-footer__bottom {
     padding-top: var(--space-8);
+  }
+
+  .site-footer a {
+    min-height: 1.75rem;
   }
 }

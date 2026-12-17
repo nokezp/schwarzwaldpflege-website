@@ -12,7 +12,7 @@ interface ContactConfig {
 
 export const contact: ContactConfig = {
   phone: {
-    display: '0781 73464',
+    display: '07 81 – 7 34 64',
     international: '+4978173464',
   },
   fax: '0781 75688',

@@ -10,13 +10,31 @@ interface Props {
   tone?: 'warm' | 'green' | 'blue' | 'pink';
   imageSide?: 'left' | 'right';
   id?: string;
+  imageWidth?: 'half' | 'narrow' | 'wide';
+  imageFirstOnMobile?: boolean;
 }
 
-const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id } = Astro.props;
+const {
+  title,
+  eyebrow,
+  imagePlaceholder,
+  tone,
+  imageSide = 'left',
+  id,
+  imageWidth = 'half',
+  imageFirstOnMobile = false,
+} = Astro.props;
 ---
 
 <EditorialSection {tone} {id}>
-  <div class:list={['editorial-split', `editorial-split--${imageSide}`]}>
+  <div
+    class:list={[
+      'editorial-split',
+      `editorial-split--${imageSide}`,
+      `editorial-split--${imageWidth}`,
+      { 'image-first-mobile': imageFirstOnMobile },
+    ]}
+  >
     <div class="editorial-split__heading">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2>{title}</h2>
@@ -43,17 +61,36 @@ const { title, eyebrow, imagePlaceholder, tone, imageSide = 'left', id } = Astro
     text-wrap: balance;
   }
 
+  @media (max-width: 63.999em) {
+    .editorial-split.image-first-mobile .editorial-split__image {
+      grid-row: 1;
+    }
+  }
+
   @media (min-width: 64em) {
     .editorial-split {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas: 'image heading' 'image body';
       align-items: center;
       column-gap: 4rem;
-      row-gap: var(--space-6);
+      row-gap: var(--space-5);
     }
 
     .editorial-split--right {
       grid-template-areas: 'heading image' 'body image';
+    }
+
+    .editorial-split--narrow {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .editorial-split--right.editorial-split--wide {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .editorial-split__body > :global(p:first-child) {
+      font-size: var(--text-body-lg);
+      line-height: var(--leading-body-lg);
     }
 
     .editorial-split__image {
