@@ -1,0 +1,63 @@
+---
+import ApplicationContact from '../../components/sections/careers/ApplicationContact.astro';
+import JobListings from '../../components/sections/careers/JobListings.astro';
+import EditorialSplit from '../../components/sections/shared/EditorialSplit.astro';
+import FeatureList from '../../components/sections/shared/FeatureList.astro';
+import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import Button from '../../components/ui/Button/Button.astro';
+import { routes } from '../../config/navigation';
+import { employerBenefits } from '../../content/jobs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Karriere"
+  description="Entdecke berufliche Perspektiven in der ambulanten Pflege."
+>
+  <PageIntro
+    title="Deine Arbeit macht einen Unterschied."
+    eyebrow="Karriere"
+    description="Werde Teil eines Teams, das Menschen mit Herz, Respekt und persönlichem Engagement begleitet."
+    tone="green"
+    breadcrumbs={[{ label: 'Karriere' }]}
+    imagePlaceholder="Pflegekräfte unterwegs im Raum Offenburg"
+  >
+    <div class="career-actions">
+      <Button href="#offene-stellen">Stellenprofile entdecken</Button>
+      <Button href={`${routes.about}#team`} variant="secondary">Unser Team kennenlernen</Button>
+    </div>
+  </PageIntro>
+  <EditorialSplit
+    title="Ein Beruf mit Sinn. Ein Team mit Herz."
+    imagePlaceholder="Kollegialer Austausch"
+  >
+    <p>
+      In der ambulanten Pflege zählt jeder Mensch. Unsere Unternehmensphilosophie berücksichtigt
+      die Interessen der betreuten Menschen, der Mitarbeitenden und des Unternehmens gleichermaßen.
+    </p>
+    <p>Ein respektvoller Umgang und die Zusammenarbeit im Team sind uns wichtig.</p>
+  </EditorialSplit>
+  <FeatureList
+    title="Was dich bei uns erwartet."
+    description="Diese Arbeitgebervorteile beschreibt unsere bisherige Website."
+    items={employerBenefits}
+    tone="blue"
+  />
+  <JobListings />
+  <ApplicationContact />
+</BaseLayout>
+
+<style>
+  .career-actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48em) {
+    .career-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+  }
+</style>

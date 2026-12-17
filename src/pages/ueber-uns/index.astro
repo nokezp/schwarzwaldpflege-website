@@ -1,0 +1,42 @@
+---
+import CompanyHistory from '../../components/sections/about/CompanyHistory.astro';
+import RegionalCare from '../../components/sections/about/RegionalCare.astro';
+import TeamIntroduction from '../../components/sections/about/TeamIntroduction.astro';
+import ContactCallout from '../../components/sections/shared/ContactCallout.astro';
+import FeatureList from '../../components/sections/shared/FeatureList.astro';
+import PageIntro from '../../components/sections/shared/PageIntro.astro';
+import { company } from '../../config/company';
+import { careValues } from '../../content/companyStory';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const introduction = company.foundedYear
+  ? `Seit ${company.foundedYear} begleiten wir Menschen mit Herz, Erfahrung und persönlichem Engagement.`
+  : 'Wir begleiten Menschen mit Herz, Erfahrung und persönlichem Engagement.';
+---
+
+<BaseLayout title="Über uns" description={introduction}>
+  <PageIntro
+    title="Menschen, die für Menschen da sind."
+    eyebrow="Über uns"
+    description={introduction}
+    tone="green"
+    breadcrumbs={[{ label: 'Über uns' }]}
+    imagePlaceholder="Persönliche Begleitung zu Hause"
+  />
+  <CompanyHistory />
+  <FeatureList
+    title="Der Mensch steht bei uns im Mittelpunkt."
+    description="Unser humanistisches Pflegeleitbild stellt die Würde und Selbstbestimmung der Menschen in den Mittelpunkt. Wir verstehen uns als Gäste in Ihrem Zuhause."
+    items={careValues}
+    tone="blue"
+  />
+  <TeamIntroduction />
+  <RegionalCare />
+  <ContactCallout
+    title="Wir freuen uns, Sie kennenzulernen."
+    description="Haben Sie Fragen zu unserer Arbeit? Rufen Sie uns gerne an oder schreiben Sie uns."
+    label="Kontakt aufnehmen"
+    id="kontakt"
+    showDetails
+  />
+</BaseLayout>

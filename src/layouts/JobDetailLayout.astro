@@ -1,0 +1,36 @@
+---
+import ApplicationContact from '../components/sections/careers/ApplicationContact.astro';
+import JobDetailContent from '../components/sections/careers/JobDetailContent.astro';
+import EditorialSection from '../components/sections/shared/EditorialSection.astro';
+import PageIntro from '../components/sections/shared/PageIntro.astro';
+import Button from '../components/ui/Button/Button.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { routes } from '../config/navigation';
+import type { JobProfile } from '../content/jobs';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  job: JobProfile;
+}
+
+const { job } = Astro.props;
+const breadcrumbs = [{ label: 'Karriere', href: routes.careers }, { label: job.title }];
+---
+
+<BaseLayout title={job.title} description={job.description}>
+  <PageIntro
+    title={job.title}
+    eyebrow="Karriere · Tätigkeitsprofil"
+    description={job.description}
+    tone="green"
+    {breadcrumbs}
+  >
+    {job.workScope && <p>{job.workScope}</p>}
+    <Button href="#bewerbung">Jetzt bewerben</Button>
+  </PageIntro>
+  <JobDetailContent {job} />
+  <ApplicationContact subject={job.title} />
+  <EditorialSection compact>
+    <TextLink href={`${routes.careers}#offene-stellen`}>Alle Stellenprofile ansehen</TextLink>
+  </EditorialSection>
+</BaseLayout>

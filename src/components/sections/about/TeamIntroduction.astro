@@ -1,0 +1,33 @@
+---
+import EditorialImage from '../../ui/EditorialImage.astro';
+import EditorialSection from '../shared/EditorialSection.astro';
+---
+
+<EditorialSection id="team">
+  <div class="team-introduction">
+    <div class="team-introduction__text">
+      <h2>Mit Herz bei der Arbeit.</h2>
+      <p>
+        Unsere Fachkräfte bringen Erfahrung in der häuslichen Pflege mit. Im Mittelpunkt unserer
+        Arbeit steht die persönliche Begegnung mit den Menschen, die wir begleiten.
+      </p>
+    </div>
+    <EditorialImage placeholder="Unser Pflege- und Betreuungsteam" variant="hero" />
+  </div>
+</EditorialSection>
+
+<style>
+  .team-introduction,
+  .team-introduction__text {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 64em) {
+    .team-introduction__text {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: var(--space-8);
+    }
+  }
+</style>

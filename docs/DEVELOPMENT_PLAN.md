@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation, design foundations, shared layout and homepage are merged (PRs #1–4). Step 05 introduces the services overview, four standard detail routes, dedicated care advice and day-care routes, and static tests. Visual approval, original PNG screenshots and approved authentic local photography remain outstanding. The preview is noindex; remaining routes are planned for later milestones.
+Foundation through services are merged (PRs #1–5). Step 06 introduces the company page, careers page and reusable job-profile routes. Live vacancy availability, visual approval, browser review and approved local photography remain outstanding. The preview remains noindex; contact and legal routes are planned for step 07.
 
 ## Definition of done
 
