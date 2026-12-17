@@ -71,7 +71,11 @@ const {
         <p>{description}</p>
         <slot />
       </div>
-      {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} asset={imageAsset} priority />}
+      {
+        imagePlaceholder && (
+          <EditorialImage placeholder={imagePlaceholder} asset={imageAsset} priority />
+        )
+      }
       {
         botanical && (
           <div class="page-intro__botanical">
