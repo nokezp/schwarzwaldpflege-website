@@ -21,7 +21,7 @@ const emailHref = email ? `mailto:${email}?subject=${encodeURIComponent(subject)
   {emailHref && <Button href={emailHref}>{label}</Button>}
   {
     showPhone && contact.phone && (
-      <Button href={`tel:${contact.phone.international}`} variant="secondary">
+      <Button href={`tel:${contact.phone.international}`} variant="outline" icon="phone">
         Jetzt anrufen
       </Button>
     )

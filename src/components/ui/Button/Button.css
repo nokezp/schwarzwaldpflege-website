@@ -79,3 +79,10 @@
   border-color: var(--color-border);
   cursor: not-allowed;
 }
+
+@media (min-width: 64em) and (hover: hover) and (pointer: fine) {
+  .button {
+    min-height: var(--touch-target);
+    padding-block: 0.625rem;
+  }
+}

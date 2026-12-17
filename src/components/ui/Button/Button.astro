@@ -2,12 +2,11 @@
 import './Button.css';
 
 import Icon from '../Icon.astro';
-import { resolveButtonIcon } from '../icons';
 import type { IconName } from '../icons';
 
 type CommonProps = {
   variant?: 'primary' | 'secondary' | 'outline';
-  icon?: IconName | 'none';
+  icon?: IconName;
   iconPosition?: 'start' | 'end';
 };
 
@@ -25,7 +24,7 @@ const {
   icon,
   iconPosition,
 } = Astro.props;
-const resolvedIcon = icon === 'none' ? undefined : (icon ?? resolveButtonIcon(href));
+const resolvedIcon = icon;
 const position = iconPosition ?? (resolvedIcon === 'arrow' ? 'end' : 'start');
 const classes = ['button', `button--${variant}`, `button--icon-${position}`];
 ---

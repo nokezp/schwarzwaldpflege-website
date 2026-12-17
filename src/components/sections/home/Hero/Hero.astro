@@ -39,10 +39,10 @@ import EditorialImage from '../../../ui/EditorialImage.astro';
       <div class="hero__copy">
         <p>Persönliche Pflege. Vertraute Umgebung. Mehr Lebensfreude.</p>
         <div class="hero__actions">
-          <Button href="#kontakt" icon="calendar">Beratung vereinbaren</Button>
+          <Button href="#kontakt">Beratung vereinbaren</Button>
           {
             contact.phone && (
-              <Button href={`tel:${contact.phone.international}`} variant="secondary">
+              <Button href={`tel:${contact.phone.international}`} variant="secondary" icon="phone">
                 Jetzt anrufen
               </Button>
             )

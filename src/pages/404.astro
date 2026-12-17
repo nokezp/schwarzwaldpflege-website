@@ -23,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <Button href={routes.home}>Zur Startseite</Button>
           {
             contact.phone && (
-              <Button href={`tel:${contact.phone.international}`} variant="outline">
+              <Button href={`tel:${contact.phone.international}`} variant="outline" icon="phone">
                 {contact.phone.display}
               </Button>
             )
