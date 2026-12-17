@@ -22,6 +22,15 @@
     border-color var(--duration-state) var(--ease-state);
 }
 
+.button--icon-end > svg {
+  order: 1;
+}
+
+.button__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .button--primary {
   color: var(--color-on-primary);
   background: var(--color-primary);

@@ -26,7 +26,7 @@ const breadcrumbs = [{ label: 'Karriere', href: routes.careers }, { label: job.t
     {breadcrumbs}
   >
     {job.workScope && <p>{job.workScope}</p>}
-    <Button href="#bewerbung">Jetzt bewerben</Button>
+    <Button href="#bewerbung" icon="mail">Jetzt bewerben</Button>
   </PageIntro>
   <JobDetailContent {job} />
   <ApplicationContact subject={job.title} />

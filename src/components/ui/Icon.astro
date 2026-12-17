@@ -1,0 +1,33 @@
+---
+import { iconPaths } from './icons';
+import type { IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+---
+
+<svg
+  class="ui-icon"
+  aria-hidden="true"
+  focusable="false"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {iconPaths[name].map((path) => <path d={path} />)}
+</svg>
+
+<style>
+  .ui-icon {
+    flex-shrink: 0;
+  }
+</style>

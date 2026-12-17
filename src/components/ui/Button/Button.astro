@@ -1,8 +1,14 @@
 ---
 import './Button.css';
 
+import Icon from '../Icon.astro';
+import { resolveButtonIcon } from '../icons';
+import type { IconName } from '../icons';
+
 type CommonProps = {
   variant?: 'primary' | 'secondary';
+  icon?: IconName | 'none';
+  iconPosition?: 'start' | 'end';
 };
 
 type Props = CommonProps &
@@ -11,18 +17,29 @@ type Props = CommonProps &
     | { href?: never; type?: 'button' | 'submit' | 'reset'; disabled?: boolean }
   );
 
-const { href, variant = 'primary', type = 'button', disabled = false } = Astro.props;
-const classes = ['button', `button--${variant}`];
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  icon,
+  iconPosition,
+} = Astro.props;
+const resolvedIcon = icon === 'none' ? undefined : icon ?? resolveButtonIcon(href);
+const position = iconPosition ?? (resolvedIcon === 'arrow' ? 'end' : 'start');
+const classes = ['button', `button--${variant}`, `button--icon-${position}`];
 ---
 
 {
   href !== undefined ? (
     <a class:list={classes} href={href}>
-      <slot />
+      {resolvedIcon && <Icon name={resolvedIcon} />}
+      <span class="button__label"><slot /></span>
     </a>
   ) : (
     <button class:list={classes} type={type} disabled={disabled}>
-      <slot />
+      {resolvedIcon && <Icon name={resolvedIcon} />}
+      <span class="button__label"><slot /></span>
     </button>
   )
 }

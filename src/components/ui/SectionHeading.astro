@@ -1,0 +1,26 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow: string;
+}
+
+const { eyebrow } = Astro.props;
+---
+
+<div class="section-heading">
+  <Eyebrow>{eyebrow}</Eyebrow>
+  <h2><slot /></h2>
+</div>
+
+<style>
+  .section-heading {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .section-heading h2 {
+    text-wrap: balance;
+  }
+</style>
