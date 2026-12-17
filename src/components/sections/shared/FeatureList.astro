@@ -1,4 +1,5 @@
 ---
+import type { PreviewImageKey } from '../../../config/previewImages';
 import EditorialImage from '../../ui/EditorialImage.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
 import Icon from '../../ui/Icon.astro';
@@ -18,6 +19,7 @@ interface Props {
   items: readonly Feature[];
   tone?: 'warm' | 'green' | 'blue' | 'pink';
   imagePlaceholder?: string;
+  imageAsset?: PreviewImageKey;
   plainItems?: boolean;
   hideIcons?: boolean;
 }
@@ -29,6 +31,7 @@ const {
   items,
   tone,
   imagePlaceholder,
+  imageAsset,
   plainItems = false,
   hideIcons = false,
 } = Astro.props;
@@ -40,7 +43,7 @@ const {
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2>{title}</h2>
       {description && <p>{description}</p>}
-      {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} />}
+      {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} asset={imageAsset} />}
     </div>
     <ul
       class:list={['feature-list__items', { 'plain-items': plainItems, 'hide-icons': hideIcons }]}

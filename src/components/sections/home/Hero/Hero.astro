@@ -5,6 +5,7 @@ import { company } from '../../../../config/company';
 import { contact } from '../../../../config/contact';
 import { homepageImages } from '../../../../config/previewImages';
 import Container from '../../../layout/Container.astro';
+import BotanicalImage from '../../../ui/BotanicalImage.astro';
 import Button from '../../../ui/Button/Button.astro';
 import EditorialImage from '../../../ui/EditorialImage.astro';
 ---
@@ -53,21 +54,7 @@ import EditorialImage from '../../../ui/EditorialImage.astro';
     <div class="hero__visual">
       <EditorialImage {...homepageImages.hero} variant="hero" priority />
       <aside class="hero__note">
-        <svg
-          aria-hidden="true"
-          width="144"
-          height="144"
-          viewBox="0 0 144 144"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.3"
-          stroke-linecap="round"
-        >
-          <path
-            d="M72 137V22M72 106C36 105 24 82 25 59c29 3 47 20 47 47ZM72 82c33-2 49-24 47-49-29 5-47 22-47 49ZM72 57C49 56 40 37 44 17c20 7 28 20 28 40Z"
-          ></path>
-          <circle cx="72" cy="15" r="7"></circle>
-        </svg>
+        <BotanicalImage />
         <p>Verlässliche Pflege und Begleitung im Raum Offenburg.</p>
       </aside>
     </div>
