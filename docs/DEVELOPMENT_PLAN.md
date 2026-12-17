@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation through company and careers are merged (PRs #1–6). Step 07 adds the remaining contact, legal and 404 pages, links and static route tests. The legal drafts, hosting decisions, visual review, approved photography and company approval remain outstanding; the preview remains noindex.
+Foundation through contact and legal pages are merged (PRs #1–7). Step 08 introduces browser and automated accessibility checks, screenshots and review reports. Human visual review, approved photography, final content, Lighthouse on preview hosting and legal approval remain outstanding. The preview remains noindex.
 
 ## Definition of done
 
