@@ -21,7 +21,9 @@ const related = services.filter((service) => service.slug !== currentSlug);
           <li>
             <a href={service.href}>
               <strong>{service.title}</strong>
-              <span>{service.flower} <Icon name="arrow" size={14} /></span>
+              <span>
+                {service.flower} <Icon name="arrow" size={14} />
+              </span>
             </a>
           </li>
         ))

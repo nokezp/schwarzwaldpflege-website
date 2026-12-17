@@ -31,23 +31,20 @@ const groups = [
   <div class="job-detail">
     <div class="job-detail__body">
       <p class="job-detail__notice">
-        <strong>Hinweis zum Stellenprofil:</strong> Das Profil basiert auf der bisherigen Website.
-        Aktuelle Verfügbarkeit, konkrete Aufgaben und Vertragsbedingungen klären wir im
-        persönlichen Gespräch.
+        <strong>Hinweis zum Stellenprofil:</strong> Das Profil basiert auf der bisherigen Website. Aktuelle
+        Verfügbarkeit, konkrete Aufgaben und Vertragsbedingungen klären wir im persönlichen Gespräch.
       </p>
       {
         groups.map((group) => (
           <section class="job-detail__group">
             <h2>{group.title}</h2>
             <ul>
-              {
-                group.items.map((item) => (
-                  <li>
-                    <Icon name="check" size={20} />
-                    <span>{item}</span>
-                  </li>
-                ))
-              }
+              {group.items.map((item) => (
+                <li>
+                  <Icon name="check" size={20} />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </section>
         ))
@@ -57,8 +54,7 @@ const groups = [
       <Eyebrow>Dein direkter Kontakt</Eyebrow>
       <h2>Sprich direkt mit uns.</h2>
       <p>
-        {company.legal.representative ?? 'Unser Team'} beantwortet dir gerne deine Fragen zu diesem
-        Tätigkeitsprofil.
+        {company.legal.representative ?? 'Unser Team'} beantwortet dir gerne deine Fragen zu diesem Tätigkeitsprofil.
       </p>
       {
         contact.phone && (
