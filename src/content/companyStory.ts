@@ -13,6 +13,7 @@ export const careValues = [
   },
   {
     title: 'Persönliche Betreuung',
-    description: 'Wir gestalten die Pflege gemeinsam mit Ihnen und Ihren Angehörigen auf Augenhöhe.',
+    description:
+      'Wir gestalten die Pflege gemeinsam mit Ihnen und Ihren Angehörigen auf Augenhöhe.',
   },
 ] as const;

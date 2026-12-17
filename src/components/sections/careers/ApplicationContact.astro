@@ -24,11 +24,7 @@ const email = contact.careersEmail ?? contact.email;
     <div class="application-contact__details">
       <h3>Dein Kontakt</h3>
       {company.legal.representative && <p>{company.legal.representative}</p>}
-      {
-        contact.phone && (
-          <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>
-        )
-      }
+      {contact.phone && <a href={`tel:${contact.phone.international}`}>{contact.phone.display}</a>}
       {email && <a href={`mailto:${email}`}>{email}</a>}
       <p>{company.name}</p>
     </div>

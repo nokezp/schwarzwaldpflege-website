@@ -10,8 +10,8 @@ import ApplicationActions from './ApplicationActions.astro';
   <div class="job-listings">
     <h2>Finde deinen Platz bei uns.</h2>
     <p>
-      Diese Tätigkeitsprofile werden auf unserer bisherigen Website genannt. Frag gerne nach,
-      welche Stellen aktuell verfügbar sind.
+      Diese Tätigkeitsprofile werden auf unserer bisherigen Website genannt. Frag gerne nach, welche
+      Stellen aktuell verfügbar sind.
     </p>
     <ul class="job-listings__list">
       {
@@ -22,7 +22,9 @@ import ApplicationActions from './ApplicationActions.astro';
               <p>{job.description}</p>
               {job.workScope && <p>{job.workScope}</p>}
             </div>
-            <Button href={jobPath(job.slug)} variant="secondary">Profil ansehen</Button>
+            <Button href={jobPath(job.slug)} variant="secondary">
+              Profil ansehen
+            </Button>
           </li>
         ))
       }
