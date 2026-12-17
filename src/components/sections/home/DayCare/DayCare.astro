@@ -1,0 +1,83 @@
+---
+import { routes } from '../../../../config/navigation';
+import { homepageImages } from '../../../../config/previewImages';
+import Container from '../../../layout/Container.astro';
+import Button from '../../../ui/Button/Button.astro';
+import EditorialImage from '../../../ui/EditorialImage.astro';
+import Eyebrow from '../../../ui/Eyebrow.astro';
+---
+
+<section class="day-care" id="tagespflege" aria-labelledby="day-care-heading">
+  <Container>
+    <div class="day-care__grid">
+      <div class="day-care__heading">
+        <Eyebrow>Tagespflege-Erzählcafé</Eyebrow>
+        <h2 id="day-care-heading">Gemeinsam erleben. Gemeinsam genießen.</h2>
+      </div>
+      <div class="day-care__image">
+        <EditorialImage {...homepageImages.dayCare} />
+      </div>
+      <div class="day-care__copy">
+        <p>
+          Unser Tagespflege-Erzählcafé schenkt älteren Menschen liebevolle Gesellschaft außerhalb der
+          eigenen Wohnung – mit gemeinsamen Gesprächen, kreativen Aktivitäten und einem Hol- und
+          Bring-Service.
+        </p>
+        <p>
+          So gewinnen Sie als Angehörige wertvolle Zeit für sich und wissen Ihre Liebsten in
+          herzlicher Umgebung gut aufgehoben.
+        </p>
+        <Button href={routes.dayCare}>Unsere Tagespflege kennenlernen</Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .day-care {
+    padding-block: var(--section-spacing-lg);
+    background: var(--color-tertiary);
+  }
+
+  .day-care__grid,
+  .day-care__heading,
+  .day-care__copy {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .day-care__heading h2 {
+    text-wrap: balance;
+  }
+
+  @media (min-width: 64em) {
+    .day-care__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: 'image heading' 'image copy';
+      align-items: center;
+      align-content: center;
+      column-gap: 4rem;
+      row-gap: var(--space-6);
+    }
+
+    .day-care__heading {
+      grid-area: heading;
+      align-self: end;
+    }
+
+    .day-care__image {
+      grid-area: image;
+    }
+
+    .day-care__copy {
+      grid-area: copy;
+      align-self: start;
+      justify-items: start;
+    }
+
+    .day-care__copy p:first-child {
+      font-size: var(--text-body-lg);
+      line-height: var(--leading-body-lg);
+    }
+  }
+</style>

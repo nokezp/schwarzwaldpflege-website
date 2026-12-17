@@ -1,0 +1,111 @@
+.home-contact {
+  padding-block: var(--section-spacing-lg);
+  background: var(--color-pale-blossom-pink);
+}
+
+.home-contact__grid,
+.home-contact__intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.home-contact__grid {
+  gap: var(--space-6);
+}
+
+.home-contact__phone {
+  display: flex;
+  min-height: var(--button-height);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.home-contact__phone:hover {
+  color: var(--color-on-primary);
+  background: var(--color-primary-hover);
+}
+
+.home-contact__details {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+}
+
+.home-contact__details > div {
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.home-contact__details > div:first-child {
+  padding-top: 0;
+}
+
+.home-contact__details > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.home-contact__details dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label-sm);
+  text-transform: uppercase;
+}
+
+.home-contact__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.home-contact__details a {
+  display: inline-flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  font-weight: var(--weight-bold);
+}
+
+@media (min-width: 64em) {
+  .home-contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .home-contact__intro {
+    justify-items: start;
+  }
+
+  .home-contact__intro > p:not(:first-child) {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+  }
+
+  .home-contact__phone {
+    color: var(--color-primary);
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: var(--text-headline-md);
+    font-weight: var(--weight-display);
+  }
+
+  .home-contact__phone:hover {
+    color: var(--color-primary-hover);
+    background: transparent;
+    text-decoration: underline;
+  }
+
+  .home-contact__details {
+    padding: 2.5rem;
+  }
+}

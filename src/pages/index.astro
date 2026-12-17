@@ -1,22 +1,19 @@
 ---
-import Container from '../components/layout/Container.astro';
-import { company } from '../config/company';
+import About from '../components/sections/home/About/About.astro';
+import Contact from '../components/sections/home/Contact/Contact.astro';
+import DayCare from '../components/sections/home/DayCare/DayCare.astro';
+import Hero from '../components/sections/home/Hero/Hero.astro';
+import Services from '../components/sections/home/Services/Services.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Entwicklung">
-  <Container>
-    <div class="foundation">
-      <h1>{company.name}</h1>
-      <p>Projektgrundlage – noch keine öffentliche Website.</p>
-    </div>
-  </Container>
+<BaseLayout
+  title="Das Leben in guten Händen"
+  description="Persönliche Pflege und Begleitung im Raum Offenburg."
+>
+  <Hero />
+  <Services />
+  <DayCare />
+  <About />
+  <Contact />
 </BaseLayout>
-
-<style>
-  .foundation {
-    display: grid;
-    gap: var(--space-6);
-    padding-block: var(--section-spacing);
-  }
-</style>

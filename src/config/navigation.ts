@@ -6,6 +6,11 @@ interface NavigationItem {
 export const routes = {
   home: '/',
   services: '/leistungen/',
+  careAdvice: '/leistungen/pflegeberatung/',
+  ambulatoryCare: '/leistungen/ambulante-pflege/',
+  longTermCare: '/leistungen/langzeitbetreuung/',
+  dailySupport: '/leistungen/alltagsbegleitung/',
+  housekeeping: '/leistungen/hauswirtschaft/',
   dayCare: '/tagespflege/',
   about: '/ueber-uns/',
   careers: '/karriere/',

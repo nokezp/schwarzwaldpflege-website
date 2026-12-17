@@ -19,7 +19,7 @@ Use one focused pull request per milestone. Never implement all pages in a singl
 
 ## Current state
 
-Foundation and 29 original HTML references were merged in PR #1. Design tokens, self-hosted fonts, reusable primitives and dependency-audited CI were merged in PR #2. Step 03 introduces the shared layout and static smoke tests; visual and keyboard review remains pending. Original PNG screenshots and permitted local photography are still missing. The preview remains noindex and links to planned routes that will be implemented in later milestones.
+Foundation, design foundations and shared layout are merged (PRs #1–3). Step 04 implements the five homepage sections and static smoke tests. Visual approval, original PNG screenshots and approved authentic local photography remain outstanding. The preview is noindex, with planned links to pages implemented in later milestones.
 
 ## Definition of done
 
