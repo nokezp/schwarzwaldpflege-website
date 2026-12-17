@@ -11,7 +11,7 @@ Read docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md and design/DESIGN.md before 
 - Never suppress lint or type errors without a documented reason. No any, unsafe casts, unused code or untracked TODOs.
 - Never commit secrets, patient data or unlicensed imagery.
 - Run lint, format:check, typecheck and build before completion. Do not claim checks passed unless executed.
-- Foundation scope: no page implementation except a minimal build smoke placeholder.
+- Implement one approved milestone at a time. During design foundations, retain the noindex smoke page; do not implement production pages before shared layout and homepage milestones.
 
 ## Control flow
 

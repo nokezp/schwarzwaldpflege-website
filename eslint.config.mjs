@@ -7,11 +7,18 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', '.yarn/**', '.astro/**', 'dist/**', 'coverage/**', 'design/stitch/**'],
+    ignores: [
+      'node_modules/**',
+      '.yarn/**',
+      '.astro/**',
+      'dist/**',
+      'coverage/**',
+      'design/stitch/**',
+    ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
-  ...astro.configs['flat/recommended'],
+  ...astro.configs.recommended,
   {
     files: ['**/*.{js,mjs,cjs,ts,astro}'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
