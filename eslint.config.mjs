@@ -18,7 +18,7 @@ export default tseslint.config(
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
-  ...astro.configs['flat/recommended'],
+  ...astro.configs.recommended,
   {
     files: ['**/*.{js,mjs,cjs,ts,astro}'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
