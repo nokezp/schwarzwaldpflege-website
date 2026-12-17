@@ -42,7 +42,7 @@ export const dayCareBenefits = [
 ] as const;
 
 export const dayCareGallery = [
-  'Gemeinsame Kaffeerunde',
-  'Wohnlicher Tagesraum',
-  'Kreative Beschäftigung',
+  { placeholder: 'Gemeinsame Kaffeerunde', asset: 'day-care-coffee' },
+  { placeholder: 'Wohnlicher Tagesraum', asset: 'day-care-room' },
+  { placeholder: 'Kreative Beschäftigung', asset: 'day-care-activities' },
 ] as const;

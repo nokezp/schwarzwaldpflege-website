@@ -23,6 +23,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     tone="pink"
     breadcrumbs={[{ label: 'Tagespflege' }]}
     imagePlaceholder="Tagespflege-Erzählcafé"
+    imageAsset="day-care-coffee"
   >
     <ContactActions label="Erzählcafé kennenlernen" href="#kennenlernen" />
   </PageIntro>
@@ -30,6 +31,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     title="Willkommen in unserem Erzählcafé."
     eyebrow={`Tagespflege seit ${company.dayCareSince}`}
     imagePlaceholder="Wohnlicher Raum im Erzählcafé"
+    imageAsset="day-care-room"
     id="willkommen"
   >
     <p>
@@ -46,6 +48,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     eyebrow="Alltag im Erzählcafé"
     items={dayCareActivities}
     imagePlaceholder="Gemeinsame Aktivitäten"
+    imageAsset="day-care-activities"
     tone="blue"
   />
   <DayCareBenefits />

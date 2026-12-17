@@ -1,4 +1,6 @@
 ---
+import type { PreviewImageKey } from '../../../config/previewImages';
+import BotanicalImage from '../../ui/BotanicalImage.astro';
 import Breadcrumbs from '../../layout/Breadcrumbs.astro';
 import EditorialImage from '../../ui/EditorialImage.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
@@ -11,6 +13,7 @@ interface Props {
   tone: 'green' | 'blue' | 'pink';
   breadcrumbs: readonly { label: string; href?: string }[];
   imagePlaceholder?: string;
+  imageAsset?: PreviewImageKey;
   botanical?: boolean;
   flowerPath?: string;
   largeFlower?: boolean;
@@ -23,6 +26,7 @@ const {
   tone,
   breadcrumbs,
   imagePlaceholder,
+  imageAsset,
   botanical,
   flowerPath,
   largeFlower = false,
@@ -67,22 +71,12 @@ const {
         <p>{description}</p>
         <slot />
       </div>
-      {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} priority />}
+      {imagePlaceholder && <EditorialImage placeholder={imagePlaceholder} asset={imageAsset} priority />}
       {
         botanical && (
-          <svg
-            class="page-intro__botanical"
-            viewBox="0 0 240 240"
-            width="240"
-            height="240"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path d="M120 226V55M120 173C68 171 38 135 45 97c45 5 75 37 75 76ZM120 138c49-2 77-37 72-76-45 8-72 38-72 76ZM120 98C88 94 71 67 79 37c30 11 41 35 41 61Z" />
-            <circle cx="120" cy="40" r="15" />
-          </svg>
+          <div class="page-intro__botanical">
+            <BotanicalImage />
+          </div>
         )
       }
     </div>
@@ -162,7 +156,9 @@ const {
 
     .page-intro__botanical {
       display: block;
-      justify-self: center;
+      width: 100%;
+      max-width: 16rem;
+      justify-self: end;
     }
   }
 </style>

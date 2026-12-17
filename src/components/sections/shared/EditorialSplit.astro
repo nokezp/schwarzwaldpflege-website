@@ -1,4 +1,5 @@
 ---
+import type { PreviewImageKey } from '../../../config/previewImages';
 import EditorialImage from '../../ui/EditorialImage.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
 import EditorialSection from './EditorialSection.astro';
@@ -7,6 +8,7 @@ interface Props {
   title: string;
   eyebrow?: string;
   imagePlaceholder: string;
+  imageAsset?: PreviewImageKey;
   tone?: 'warm' | 'green' | 'blue' | 'pink';
   imageSide?: 'left' | 'right';
   id?: string;
@@ -18,6 +20,7 @@ const {
   title,
   eyebrow,
   imagePlaceholder,
+  imageAsset,
   tone,
   imageSide = 'left',
   id,
@@ -40,7 +43,7 @@ const {
       <h2>{title}</h2>
     </div>
     <div class="editorial-split__image">
-      <EditorialImage placeholder={imagePlaceholder} />
+      <EditorialImage placeholder={imagePlaceholder} asset={imageAsset} />
     </div>
     <div class="editorial-split__body">
       <slot />

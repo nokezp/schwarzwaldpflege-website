@@ -8,9 +8,9 @@ import EditorialSection from '../shared/EditorialSection.astro';
 <EditorialSection>
   <div class="day-care-gallery">
     <SectionHeading eyebrow="Atmosphäre & Stimmung">Einblicke in unser Erzählcafé.</SectionHeading>
-    <p>Für die Designvorschau sind hier noch keine freigegebenen Fotos hinterlegt.</p>
+    <p>Symbolische Stimmungsbilder für die Designvorschau.</p>
     <div class="day-care-gallery__images">
-      {dayCareGallery.map((placeholder) => <EditorialImage {placeholder} />)}
+      {dayCareGallery.map((image) => <EditorialImage {...image} />)}
     </div>
   </div>
 </EditorialSection>

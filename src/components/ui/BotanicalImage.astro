@@ -1,0 +1,25 @@
+---
+import { previewImages } from '../../config/previewImages';
+
+const image = previewImages['spring-botanical'];
+---
+
+<div class="botanical-image">
+  <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" />
+</div>
+
+<style>
+  .botanical-image {
+    width: 100%;
+    max-width: 16rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+  }
+
+  .botanical-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
