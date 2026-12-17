@@ -4,12 +4,15 @@ on:
   push:
     branches:
       - feat/photography-assets
+  pull_request:
+    types: [opened, synchronize]
 
 permissions:
   contents: read
 
 jobs:
   import:
+    if: github.event_name == 'push' || github.head_ref == 'feat/photography-assets'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
