@@ -6,8 +6,10 @@ import FeatureList from '../../components/sections/shared/FeatureList.astro';
 import PageIntro from '../../components/sections/shared/PageIntro.astro';
 import { routes } from '../../config/navigation';
 import { adviceTopics } from '../../content/careAdvice';
+import { services } from '../../content/services';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+const advice = services.find((service) => service.slug === 'pflegeberatung');
 const breadcrumbs = [{ label: 'Leistungen', href: routes.services }, { label: 'Pflegeberatung' }];
 ---
 
@@ -17,7 +19,8 @@ const breadcrumbs = [{ label: 'Leistungen', href: routes.services }, { label: 'P
 >
   <PageIntro
     title="Gemeinsam finden wir den richtigen Weg."
-    eyebrow="Pflegeberatung · Gänseblümchen"
+    eyebrow="Gänseblümchen · Vertrauen & Treue"
+    flowerPath={advice?.iconPath}
     description="Pflege wirft viele Fragen auf. Wir helfen Ihnen dabei, sich zu orientieren und die passende Unterstützung für Ihre persönliche Situation zu finden."
     tone="pink"
     {breadcrumbs}
@@ -26,7 +29,9 @@ const breadcrumbs = [{ label: 'Leistungen', href: routes.services }, { label: 'P
   <FeatureList
     title="Wir helfen Ihnen bei Ihren Fragen."
     eyebrow="Beratungsthemen"
+    description="Wir hören zu, erklären verständlich und suchen gemeinsam mit Ihnen nach ruhigen, passenden Lösungen."
     items={adviceTopics}
+    hideIcons
   />
   <AdviceSteps />
   <AdviceFaq />

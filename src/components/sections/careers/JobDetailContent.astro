@@ -1,43 +1,77 @@
 ---
+import { company } from '../../../config/company';
+import { contact } from '../../../config/contact';
+import { routes } from '../../../config/navigation';
 import type { JobProfile } from '../../../content/jobs';
 import { employerBenefits } from '../../../content/jobs';
+import CompanyAddress from '../../shared/CompanyAddress.astro';
+import Button from '../../ui/Button/Button.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import Icon from '../../ui/Icon.astro';
 import EditorialSection from '../shared/EditorialSection.astro';
-import ApplicationActions from './ApplicationActions.astro';
 
 interface Props {
   job: JobProfile;
 }
 
 const { job } = Astro.props;
+const email = contact.careersEmail ?? contact.email;
+const emailHref = email ? `mailto:${email}?subject=${encodeURIComponent(job.title)}` : null;
+const groups = [
+  {
+    title: 'Deine Aufgaben',
+    items: [job.description, 'Die genaue Aufgabenbeschreibung besprechen wir mit dir.'],
+  },
+  { title: 'Das bringst du mit', items: [job.qualification] },
+  { title: 'Das bieten wir dir', items: employerBenefits.map((benefit) => benefit.title) },
+];
 ---
 
 <EditorialSection>
   <div class="job-detail">
     <div class="job-detail__body">
       <p class="job-detail__notice">
-        Das Profil basiert auf der bisherigen Website. Aktuelle Verfügbarkeit, konkrete Aufgaben und
-        Vertragsbedingungen klären wir im persönlichen Gespräch.
+        <strong>Hinweis zum Stellenprofil:</strong> Das Profil basiert auf der bisherigen Website. Aktuelle
+        Verfügbarkeit, konkrete Aufgaben und Vertragsbedingungen klären wir im persönlichen Gespräch.
       </p>
-      <div>
-        <h2>Deine Aufgaben</h2>
-        <p>{job.description}</p>
-        <p>Die genaue Aufgabenbeschreibung besprechen wir mit dir.</p>
-      </div>
-      <div>
-        <h2>Das bringst du mit</h2>
-        <p>{job.qualification}</p>
-      </div>
-      <div>
-        <h2>Das bieten wir dir</h2>
-        <ul>
-          {employerBenefits.map((benefit) => <li>{benefit.title}</li>)}
-        </ul>
-      </div>
+      {
+        groups.map((group) => (
+          <section class="job-detail__group">
+            <h2>{group.title}</h2>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <Icon name="check" size={20} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
-    <aside class="job-detail__contact">
+    <aside class="job-detail__contact" id="bewerbung">
+      <Eyebrow>Dein direkter Kontakt</Eyebrow>
       <h2>Sprich direkt mit uns.</h2>
-      <p>Wir freuen uns auf deine Fragen zu diesem Tätigkeitsprofil.</p>
-      <ApplicationActions subject={job.title} />
+      <p>
+        {company.legal.representative ?? 'Unser Team'} beantwortet dir gerne deine Fragen zu diesem Tätigkeitsprofil.
+      </p>
+      {
+        contact.phone && (
+          <a class="job-detail__phone" href={`tel:${contact.phone.international}`}>
+            <Icon name="phone" size={26} />
+            {contact.phone.display}
+          </a>
+        )
+      }
+      {emailHref && <Button href={emailHref}>Jetzt bewerben</Button>}
+      <div class="job-detail__address">
+        {email && <a href={`mailto:${email}`}>{email}</a>}
+        <CompanyAddress />
+      </div>
+      <a class="job-detail__back" href={`${routes.careers}#offene-stellen`}>
+        <span aria-hidden="true">←</span> Alle Stellenprofile ansehen
+      </a>
     </aside>
   </div>
 </EditorialSection>
@@ -45,11 +79,17 @@ const { job } = Astro.props;
 <style>
   .job-detail,
   .job-detail__body,
-  .job-detail__body > div,
-  .job-detail__contact {
+  .job-detail__group,
+  .job-detail__contact,
+  .job-detail__address {
     display: grid;
+    min-width: 0;
     align-content: start;
-    gap: var(--space-5);
+    gap: var(--space-4);
+  }
+
+  .job-detail {
+    gap: var(--space-8);
   }
 
   .job-detail__body {
@@ -57,22 +97,72 @@ const { job } = Astro.props;
   }
 
   .job-detail__notice {
-    padding: var(--space-4);
-    border-left: 3px solid var(--color-primary);
-    background: var(--color-secondary);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-tertiary);
+  }
+
+  .job-detail__group + .job-detail__group {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .job-detail h2 {
+    font-size: var(--text-headline-md);
   }
 
   .job-detail__body ul {
     display: grid;
     gap: var(--space-3);
     margin: 0;
-    padding-left: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .job-detail__body li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .job-detail__body li :global(svg) {
+    margin-top: 0.2em;
+    color: var(--color-primary);
   }
 
   .job-detail__contact {
     padding: var(--space-6);
+    border: 1px solid var(--color-divider);
     border-radius: var(--radius-lg);
     background: var(--color-pale-blossom-pink);
+    overflow-wrap: anywhere;
+    scroll-margin-top: 6rem;
+  }
+
+  .job-detail__phone,
+  .job-detail__back {
+    display: flex;
+    min-height: var(--touch-target);
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  .job-detail__phone {
+    font-family: var(--font-display);
+    font-size: var(--text-headline-md);
+    font-weight: var(--weight-display);
+  }
+
+  .job-detail__address {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .job-detail__back:hover,
+  .job-detail__phone:hover {
+    text-decoration: underline;
   }
 
   @media (min-width: 64em) {
@@ -83,8 +173,7 @@ const { job } = Astro.props;
     }
 
     .job-detail__contact {
-      position: sticky;
-      top: 7rem;
+      padding: 2.5rem;
     }
   }
 </style>
