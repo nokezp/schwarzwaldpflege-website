@@ -95,6 +95,17 @@ async function inspectPage(browser, path, viewport, fullReview) {
 
     await page.evaluate(async () => {
       await document.fonts.ready;
+      await Promise.all(
+        Array.from(document.images).map(async (image) => {
+          image.loading = 'eager';
+
+          try {
+            await image.decode();
+          } catch {
+            // The broken-image assertion below reports failed assets.
+          }
+        }),
+      );
     });
 
     const layout = await page.evaluate(() => ({
